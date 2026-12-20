@@ -4,13 +4,12 @@ import IconoInstagram from './IconoInstagram.astro';
 const enlaces = [
   { href: '/#areas', texto: 'Áreas' },
   { href: '/#sobre-mi', texto: 'Sobre mí' },
-  { href: '/#honorarios', texto: 'Honorarios' },
   { href: '/#horarios', texto: 'Horarios' },
   { href: '/#preguntas', texto: 'Preguntas' },
 ];
 ---
 
-<header class="encabezado-sitio">
+<header class="encabezado-sitio oscuro">
   <div class="contenedor barra">
     <a class="marca" href="/">
       <span class="marca-nombre">{sitio.nombre}</span>
@@ -18,7 +17,7 @@ const enlaces = [
     </a>
     <div class="derecha">
     <a class="instagram" href={linkInstagram} target="_blank" rel="noopener" aria-label={`Instagram @${sitio.instagram}`} title={`@${sitio.instagram}`}>
-      <IconoInstagram />
+      <IconoInstagram gradiente />
     </a>
     <nav aria-label="Principal">
       <details class="menu">
@@ -40,9 +39,8 @@ const enlaces = [
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--borde);
+    background: var(--azul);
+    border-bottom: 1px solid rgba(176, 141, 87, 0.35);
   }
   .barra {
     display: flex;
@@ -60,7 +58,7 @@ const enlaces = [
     font-family: var(--serif);
     font-weight: 600;
     font-size: 1.25rem;
-    color: var(--azul);
+    color: #fff;
   }
   .marca-titulo {
     font-size: 0.78rem;
@@ -80,11 +78,14 @@ const enlaces = [
     height: 44px;
     display: grid;
     place-items: center;
-    color: var(--azul);
     border-radius: 50%;
   }
-  .instagram:hover {
-    color: var(--dorado);
+  .instagram :global(svg) {
+    transition: transform 0.2s ease;
+  }
+  .instagram:hover :global(svg),
+  .instagram:focus-visible :global(svg) {
+    transform: scale(1.15) rotate(-8deg);
   }
   @media (max-width: 899px) {
     .instagram {
@@ -107,7 +108,7 @@ const enlaces = [
     display: block;
     width: 24px;
     height: 2px;
-    background: var(--azul);
+    background: #fff;
   }
   .menu ul {
     list-style: none;
@@ -117,8 +118,8 @@ const enlaces = [
     left: 0;
     right: 0;
     top: 72px;
-    background: #fff;
-    border-bottom: 1px solid var(--borde);
+    background: var(--azul);
+    border-bottom: 1px solid rgba(176, 141, 87, 0.35);
     display: grid;
     gap: 0.25rem;
   }
@@ -127,6 +128,7 @@ const enlaces = [
     padding: 0.6rem 0;
     text-decoration: none;
     font-weight: 500;
+    color: #fff;
   }
   .menu .boton {
     margin-top: 0.5rem;

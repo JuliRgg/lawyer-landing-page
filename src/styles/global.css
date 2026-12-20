@@ -1,21 +1,20 @@
+/* Paleta "Confianza serena" (ver docs/paleta-de-colores.md) */
 :root {
-  --azul: #161f39;
-  --azul-2: #222d4f;
-  --dorado: #b08d57;
+  --azul: #1b2a41; /* header, portada, franjas oscuras, títulos */
+  --azul-2: #24364f; /* hover del botón azul */
+  --dorado: #b08d57; /* detalles, líneas, bordes; texto solo sobre azul */
+  --dorado-texto: #7a5c30; /* dorado legible sobre fondos claros (≥4.5:1 sobre marfil y arena) */
   --dorado-claro: #e9dcc6;
-  --verde: #2f4a3a;
-  --crema: #f7f4ee;
+  --marfil: #f8f5ef; /* fondo general */
+  --arena: #e7e1d6; /* "Sobre mí" y bordes */
   --blanco: #ffffff;
-  --texto: #1d2333;
-  --texto-suave: #545b6e;
-  --borde: #e4dfd5;
+  --texto: #2b2b2b; /* grafito */
+  --texto-suave: #5c5c5c;
+  --texto-sobre-azul: #cfd5df;
+  --borde: #e7e1d6;
   --whatsapp: #25d366;
-  --coral: #e5574d;
-  --coral-oscuro: #cc4339;
-  --magenta: #c8559a;
-  --magenta-oscuro: #b04585;
   --radio: 14px;
-  --sombra: 0 10px 30px rgba(22, 31, 57, 0.08);
+  --sombra: 0 10px 30px rgba(27, 42, 65, 0.08);
   --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --sans: 'Montserrat Variable', 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ancho: 1120px;
@@ -38,7 +37,7 @@ body {
   font-size: 1.0625rem;
   line-height: 1.65;
   color: var(--texto);
-  background: var(--blanco);
+  background: var(--marfil);
 }
 
 img {
@@ -90,16 +89,23 @@ a {
   padding-block: clamp(3.5rem, 8vw, 6rem);
 }
 
-.seccion--crema {
-  background: var(--crema);
+.seccion--blanca {
+  background: var(--blanco);
 }
 
-.seccion--azul {
-  background: var(--azul);
-  color: #f5f5f7;
+.seccion--arena {
+  background: var(--arena);
 }
-.seccion--azul h2,
-.seccion--azul h3 {
+
+/* Fondo azul marino. .oscuro se usa también en el header y la portada. */
+.seccion--azul,
+.oscuro {
+  background: var(--azul);
+  color: var(--texto-sobre-azul);
+}
+.oscuro h1,
+.oscuro h2,
+.oscuro h3 {
   color: #fff;
 }
 
@@ -109,8 +115,21 @@ a {
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--dorado);
+  color: var(--dorado-texto);
   margin-bottom: 0.75rem;
+}
+.oscuro .antetitulo {
+  color: var(--dorado);
+}
+
+/* Línea dorada bajo los títulos principales */
+.linea-dorada::after {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 2px;
+  background: var(--dorado);
+  margin-top: 0.9rem;
 }
 
 .encabezado {
@@ -120,8 +139,8 @@ a {
 .encabezado p {
   color: var(--texto-suave);
 }
-.seccion--azul .encabezado p {
-  color: #c9cdd8;
+.oscuro .encabezado p {
+  color: var(--texto-sobre-azul);
 }
 
 .boton {
@@ -142,12 +161,23 @@ a {
 .boton:hover {
   transform: translateY(-1px);
 }
+/* "Reservar turno": azul sobre fondos claros, borde dorado sobre azul.
+   El dorado nunca es fondo de botón en reposo, para no competir con WhatsApp. */
 .boton--principal {
-  background: var(--coral);
+  background: var(--azul);
   color: #fff;
 }
 .boton--principal:hover {
-  background: var(--coral-oscuro);
+  background: var(--azul-2);
+}
+.oscuro .boton--principal {
+  background: transparent;
+  border-color: var(--dorado);
+  color: #fff;
+}
+.oscuro .boton--principal:hover {
+  background: var(--dorado);
+  color: var(--azul);
 }
 .boton--whatsapp {
   background: var(--whatsapp);
@@ -156,12 +186,17 @@ a {
 .boton--whatsapp:hover {
   background: #1ebe5a;
 }
+/* Instagram: botón con borde, fondo blanco y el ícono con el gradiente oficial */
 .boton--instagram {
-  background: var(--magenta);
-  color: #fff;
+  background: #fff;
+  border-color: var(--azul);
+  color: var(--azul);
 }
 .boton--instagram:hover {
-  background: var(--magenta-oscuro);
+  background: var(--marfil);
+}
+.oscuro .boton--instagram {
+  border-color: #fff;
 }
 .boton--borde {
   border-color: currentColor;

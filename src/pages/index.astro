@@ -3,10 +3,8 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import retrato from '../assets/yasmin-retrato.jpg';
 import estudio from '../assets/yasmin-estudio.jpg';
-import IconoInstagram from '../components/IconoInstagram.astro';
-import IconoWhatsapp from '../components/IconoWhatsapp.astro';
-import { linkInstagram } from '../data/sitio';
-import { sitio, areas, horarios, turnos, preguntas, formatoPrecio, linkWhatsapp, politicaCancelacion } from '../data/sitio';
+import AccionesContacto from '../components/AccionesContacto.astro';
+import { sitio, areas, horarios, preguntas, linkWhatsapp } from '../data/sitio';
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -17,12 +15,6 @@ const faqSchema = {
     acceptedAnswer: { '@type': 'Answer', text: q.r },
   })),
 };
-
-const honorarios = [
-  { area: 'Laboral', sin: turnos.find((t) => t.id === 'laboral')!, con: turnos.find((t) => t.id === 'laboral-informe')! },
-  { area: 'Salud', sin: turnos.find((t) => t.id === 'salud')!, con: turnos.find((t) => t.id === 'salud-informe')! },
-  { area: 'Jubilaciones', sin: turnos.find((t) => t.id === 'jubilacion')!, con: turnos.find((t) => t.id === 'jubilacion-informe')! },
-];
 ---
 
 <Base
@@ -31,20 +23,16 @@ const honorarios = [
   schemaExtra={[faqSchema]}
 >
   <!-- Portada -->
-  <section class="portada">
+  <section class="portada oscuro">
     <div class="contenedor portada-grilla">
       <div class="portada-texto">
         <span class="antetitulo">Abogada · La Plata</span>
-        <h1>Asesoramiento legal en ART, jubilaciones y salud</h1>
+        <h1 class="linea-dorada">Asesoramiento legal en ART, jubilaciones y salud</h1>
         <p class="bajada">
           Soy {sitio.nombre}. Te acompaño en reclamos laborales, previsionales y de salud, con atención personalizada.
           Presencial en La Plata y virtual en todo el país.
         </p>
-        <div class="botones">
-          <a class="boton boton--principal" href="/reservar">Reservar turno</a>
-          <a class="boton boton--whatsapp" href={linkWhatsapp()} target="_blank" rel="noopener"><IconoWhatsapp tamano={20} /> Escribime por WhatsApp</a>
-          <a class="boton boton--instagram" href={linkInstagram} target="_blank" rel="noopener"><IconoInstagram tamano={20} /> Seguime en Instagram</a>
-        </div>
+        <AccionesContacto />
         <ul class="datos">
           <li>Consulta laboral sin costo</li>
           <li>Turnos presenciales y virtuales</li>
@@ -97,7 +85,7 @@ const honorarios = [
   </section>
 
   <!-- Cómo funciona -->
-  <section class="seccion seccion--crema">
+  <section class="seccion seccion--blanca">
     <div class="contenedor">
       <div class="encabezado">
         <span class="antetitulo">Cómo reservar</span>
@@ -122,7 +110,7 @@ const honorarios = [
   </section>
 
   <!-- Sobre mí -->
-  <section class="seccion" id="sobre-mi">
+  <section class="seccion seccion--arena" id="sobre-mi">
     <div class="contenedor sobre-grilla">
       <div class="sobre-foto">
         <Image
@@ -146,40 +134,6 @@ const honorarios = [
         </p>
         <p class="matricula">Matrícula: {sitio.matricula}</p>
       </div>
-    </div>
-  </section>
-
-  <!-- Honorarios -->
-  <section class="seccion seccion--azul" id="honorarios">
-    <div class="contenedor">
-      <div class="encabezado">
-        <span class="antetitulo">Honorarios</span>
-        <h2>Costo de la primera asesoría</h2>
-        <p>Cada asesoría dura una hora. El pago es por transferencia y por adelantado.</p>
-      </div>
-      <div class="tabla-precios" role="table" aria-label="Honorarios de la asesoría individual">
-        <div class="fila cabecera" role="row">
-          <span role="columnheader">Área</span>
-          <span role="columnheader">Asesoría</span>
-          <span role="columnheader">Asesoría + informe</span>
-        </div>
-        {
-          honorarios.map((h) => (
-            <div class="fila" role="row">
-              <span role="rowheader">{h.area}</span>
-              <span role="cell">{formatoPrecio(h.sin.precio)}</span>
-              <span role="cell">{formatoPrecio(h.con.precio)}</span>
-            </div>
-          ))
-        }
-      </div>
-      <div class="cancelacion">
-        <h3>Política de cancelación</h3>
-        <ul class="lista-check">
-          {politicaCancelacion.map((p) => <li>{p}</li>)}
-        </ul>
-      </div>
-      <a class="boton boton--principal" href="/reservar">Reservar turno</a>
     </div>
   </section>
 
@@ -207,7 +161,7 @@ const honorarios = [
   </section>
 
   <!-- Preguntas -->
-  <section class="seccion seccion--crema" id="preguntas">
+  <section class="seccion seccion--blanca" id="preguntas">
     <div class="contenedor angosto">
       <div class="encabezado">
         <span class="antetitulo">Preguntas frecuentes</span>
@@ -227,19 +181,16 @@ const honorarios = [
   </section>
 
   <!-- Contacto -->
-  <section class="seccion" id="contacto">
+  <section class="seccion oscuro" id="contacto">
     <div class="contenedor contacto">
       <div>
         <span class="antetitulo">Contacto</span>
         <h2>¿Tenés una consulta?</h2>
         <p>Reservá tu turno online o escribime por WhatsApp y te respondo a la brevedad.</p>
-        <div class="botones">
-          <a class="boton boton--principal" href="/reservar">Reservar turno</a>
-          <a class="boton boton--whatsapp" href={linkWhatsapp()} target="_blank" rel="noopener"><IconoWhatsapp tamano={20} /> WhatsApp {sitio.whatsappVisible}</a>
-          <a class="boton boton--instagram" href={linkInstagram} target="_blank" rel="noopener"><IconoInstagram tamano={20} /> Instagram</a>
-        </div>
+        <AccionesContacto />
       </div>
       <ul class="datos-contacto">
+        <li><strong>WhatsApp</strong><a href={linkWhatsapp()} target="_blank" rel="noopener">{sitio.whatsappVisible}</a></li>
         <li><strong>Ubicación</strong>{sitio.zona}</li>
         <li><strong>Instagram</strong><a href={`https://www.instagram.com/${sitio.instagram}/`} target="_blank" rel="noopener">@{sitio.instagram}</a></li>
         <li><strong>Modalidad</strong>Presencial en La Plata y virtual en todo el país</li>
@@ -250,7 +201,6 @@ const honorarios = [
 
 <style>
   .portada {
-    background: linear-gradient(180deg, var(--crema) 0%, #fff 100%);
     padding-block: clamp(2.5rem, 7vw, 5.5rem);
   }
   .portada-grilla {
@@ -260,7 +210,7 @@ const honorarios = [
   }
   .bajada {
     font-size: 1.15rem;
-    color: var(--texto-suave);
+    color: var(--texto-sobre-azul);
     max-width: 560px;
   }
   .datos {
@@ -271,7 +221,7 @@ const honorarios = [
     flex-wrap: wrap;
     gap: 0.5rem 1.5rem;
     font-size: 0.92rem;
-    color: var(--texto-suave);
+    color: var(--texto-sobre-azul);
   }
   .datos li::before {
     content: '✓ ';
@@ -284,7 +234,7 @@ const honorarios = [
   }
   .portada-foto :global(img) {
     border-radius: 50%;
-    box-shadow: 0 0 0 10px #fff, 0 0 0 11px var(--dorado-claro), var(--sombra);
+    box-shadow: 0 0 0 10px var(--azul), 0 0 0 12px var(--dorado);
   }
   @media (min-width: 900px) {
     .portada-grilla {
@@ -368,6 +318,7 @@ const honorarios = [
   }
   .sobre-foto :global(img) {
     border-radius: var(--radio);
+    box-shadow: 14px 14px 0 var(--dorado);
     aspect-ratio: 4 / 5;
     object-fit: cover;
     object-position: 60% 35%;
@@ -376,43 +327,6 @@ const honorarios = [
   .matricula {
     font-size: 0.9rem;
     color: var(--texto-suave);
-  }
-
-  .tabla-precios {
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: var(--radio);
-    overflow: hidden;
-    margin-bottom: 2rem;
-  }
-  .fila {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr 1fr;
-    gap: 0.5rem;
-    padding: 1rem 1.25rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    font-size: 1.05rem;
-  }
-  .fila span:not(:first-child) {
-    font-weight: 600;
-    color: #fff;
-  }
-  .cabecera {
-    border-top: 0;
-    background: rgba(255, 255, 255, 0.06);
-    font-size: 0.82rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--dorado-claro);
-  }
-  .cabecera span:not(:first-child) {
-    font-weight: 600;
-    color: var(--dorado-claro);
-  }
-  .cancelacion {
-    margin-bottom: 2rem;
-  }
-  .cancelacion h3 {
-    font-size: 1.15rem;
   }
 
   .grilla-horarios {
@@ -481,7 +395,7 @@ const honorarios = [
   }
   .preguntas summary::after {
     content: '+';
-    color: var(--dorado);
+    color: var(--dorado-texto);
     font-size: 1.4rem;
     line-height: 1;
   }
@@ -508,7 +422,8 @@ const honorarios = [
     list-style: none;
     padding: 1.75rem;
     margin: 0;
-    background: var(--crema);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(176, 141, 87, 0.35);
     border-radius: var(--radio);
     display: grid;
     gap: 1.1rem;
@@ -519,5 +434,8 @@ const honorarios = [
     text-transform: uppercase;
     letter-spacing: 0.1em;
     color: var(--dorado);
+  }
+  .datos-contacto a {
+    color: #fff;
   }
 </style>

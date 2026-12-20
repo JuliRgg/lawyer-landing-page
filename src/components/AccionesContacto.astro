@@ -1,0 +1,63 @@
+---
+// "Reservar turno" + botones redondos de WhatsApp e Instagram (solo ícono), en una sola línea.
+import IconoInstagram from './IconoInstagram.astro';
+import IconoWhatsapp from './IconoWhatsapp.astro';
+import { linkWhatsapp, linkInstagram } from '../data/sitio';
+---
+
+<div class="acciones">
+  <a class="boton boton--principal" href="/reservar">Reservar turno</a>
+  <a
+    class="circulo circulo--whatsapp"
+    href={linkWhatsapp()}
+    target="_blank"
+    rel="noopener"
+    aria-label="Escribime por WhatsApp (se abre en una pestaña nueva)"
+    title="WhatsApp"
+  >
+    <IconoWhatsapp tamano={28} />
+  </a>
+  <a
+    class="circulo circulo--instagram"
+    href={linkInstagram}
+    target="_blank"
+    rel="noopener"
+    aria-label="Seguime en Instagram (se abre en una pestaña nueva)"
+    title="Instagram"
+  >
+    <IconoInstagram tamano={26} gradiente />
+  </a>
+</div>
+
+<style>
+  .acciones {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .acciones .boton {
+    white-space: nowrap;
+  }
+  .circulo {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .circulo:hover,
+  .circulo:focus-visible {
+    transform: scale(1.1);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  }
+  .circulo--whatsapp {
+    background: var(--whatsapp);
+    color: #fff;
+  }
+  .circulo--instagram {
+    background: #fff;
+  }
+</style>

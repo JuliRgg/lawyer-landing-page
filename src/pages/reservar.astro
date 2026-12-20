@@ -234,7 +234,7 @@ const datosCliente = {
         };
       })(window, 'https://app.cal.com/embed/embed.js', 'init');
       w.Cal('init', { origin: 'https://app.cal.com' });
-      w.Cal('ui', { theme: 'light', cssVarsPerTheme: { light: { 'cal-brand': '#161f39' } } });
+      w.Cal('ui', { theme: 'light', cssVarsPerTheme: { light: { 'cal-brand': '#1b2a41' } } });
     }
     w.Cal('inline', { elementOrSelector: '#calendario', calLink, config: { layout: 'month_view' } });
   }
@@ -254,7 +254,7 @@ const datosCliente = {
 
 <style>
   .cabecera-reserva {
-    background: linear-gradient(180deg, var(--crema) 0%, #fff 100%);
+    background: linear-gradient(180deg, #fff 0%, var(--marfil) 100%);
     padding-block: clamp(2.5rem, 6vw, 4rem) 0;
   }
   .angosto {
@@ -348,7 +348,7 @@ const datosCliente = {
   .opciones :global(.opcion-precio) {
     font-size: 1.35rem;
     font-weight: 700;
-    color: var(--dorado);
+    color: var(--dorado-texto);
   }
   .opciones :global(.opcion-detalle) {
     font-size: 0.88rem;
@@ -386,7 +386,7 @@ const datosCliente = {
   .precio {
     font-size: 1.8rem;
     font-weight: 700;
-    color: var(--dorado);
+    color: var(--dorado-texto);
     margin: 0;
   }
   .bloque {
@@ -404,7 +404,7 @@ const datosCliente = {
   }
   .cuenta {
     margin: 0;
-    background: var(--crema);
+    background: var(--marfil);
     border-radius: 10px;
     padding: 0.9rem 1.1rem;
     display: grid;
@@ -430,7 +430,7 @@ const datosCliente = {
     overflow: hidden;
   }
   .sin-calendario {
-    background: var(--crema);
+    background: var(--marfil);
     border-radius: var(--radio);
     padding: 1.5rem;
   }
