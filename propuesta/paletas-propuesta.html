@@ -71,10 +71,9 @@
   .btn-wa svg { fill: #0B2E1F; }
   .btn-ghost { border-color: var(--a); color: #fff; }
   .btn-outline { border-color: var(--p); color: var(--p); background: #fff; }
-  .photo { aspect-ratio: 1/1; border-radius: 6px; background: linear-gradient(160deg, var(--alt), var(--a)); position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.15); }
-  .photo svg { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 78%; fill: var(--p); opacity: .55; }
-  .photo span { position: absolute; top: 18px; left: 18px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--p); background: rgba(255,255,255,.75); padding: 6px 10px; border-radius: 4px; }
-  .photo::after { content: ""; position: absolute; inset: 14px; border: 1px solid var(--a); border-radius: 3px; opacity: .6; }
+  .photo { aspect-ratio: 1/1; border-radius: 50%; position: relative; padding: 10px; border: 2px solid var(--a); }
+  .photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; transform: scale(1.025); display: block; }
+  .photo-wrap { border-radius: 50%; overflow: hidden; width: 100%; height: 100%; background: #fff; }
 
   .sec { padding: 34px 72px; }
   .sec-title { text-align: center; margin-bottom: 24px; }
@@ -88,7 +87,9 @@
   .card p { color: #5C5C5C; line-height: 1.6; font-size: 16px; }
   .card a { display: inline-block; margin-top: 14px; color: var(--at); font-weight: 600; font-size: 15px; }
 
-  .about { background: var(--alt); display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .about { background: var(--alt); display: grid; grid-template-columns: .95fr 1.05fr; gap: 52px; align-items: center; }
+  .about-photo { border-radius: 8px; overflow: hidden; aspect-ratio: 3/2; position: relative; box-shadow: 14px 14px 0 var(--a); }
+  .about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; display: block; }
   .about h2 { font-family: Georgia, serif; font-weight: 400; font-size: 32px; color: var(--p); margin: 8px 0 12px; }
   .about .eyebrow { color: var(--at); }
   .about p { line-height: 1.6; color: #4A4A4A; margin-bottom: 18px; }
@@ -190,7 +191,7 @@ function site(P) {
   return `
   <div class="site" style="--p:${P.p};--a:${P.a};--at:${P.at};--bg:${P.bg};--alt:${P.alt};--text:${P.text}">
     <div class="nav">
-      <div class="logo">Dra. Nombre Apellido<small>Abogada</small></div>
+      <div class="logo">M. Yasmin Aguirre<small>Abogada</small></div>
       <ul><li>Inicio</li><li>Servicios</li><li>Sobre mí</li><li>Contacto</li><li>${ico("ig","ig-mini")}</li></ul>
     </div>
     <div class="hero">
@@ -204,7 +205,7 @@ function site(P) {
           <span class="btn btn-ghost">Ver servicios</span>
         </div>
       </div>
-      <div class="photo"><span>Foto profesional</span><svg viewBox="0 0 200 220"><use href="#person"/></svg></div>
+      <div class="photo"><div class="photo-wrap"><img src="img/yasmin-retrato.jpg" alt="M. Yasmin Aguirre"></div></div>
     </div>
     <div class="sec">
       <div class="sec-title"><div class="eyebrow">Áreas de práctica</div><h2>¿En qué puedo ayudarte?</h2></div>
@@ -215,6 +216,7 @@ function site(P) {
       </div>
     </div>
     <div class="sec about">
+      <div class="about-photo"><img src="img/yasmin-escritorio.jpg" alt="M. Yasmin Aguirre en su escritorio"></div>
       <div>
         <div class="eyebrow">Sobre mí</div>
         <h2>Más de 10 años defendiendo los derechos de mis clientes</h2>
@@ -224,18 +226,12 @@ function site(P) {
           <span class="btn btn-outline"><svg fill="url(#igGrad)"><use href="#ig"/></svg>Seguime en Instagram</span>
         </div>
       </div>
-      <div class="quote">
-        <div class="stars">★★★★★</div>
-        <div class="mark">“</div>
-        <p>Me explicó todo con paciencia y me sentí acompañada en cada momento. Súper recomendable.</p>
-        <div class="who">— Testimonio de ejemplo</div>
-      </div>
     </div>
     <div class="cta">
       <div><h2>¿Tenés una consulta? Escribime y te respondo a la brevedad.</h2></div>
       <span class="btn btn-wa">${ico("wa")}Consultar por WhatsApp</span>
     </div>
-    <div class="footer"><span>© 2026 · Dra. Nombre Apellido · Abogada</span><span class="soc">${ico("ig")}${ico("wa")}</span></div>
+    <div class="footer"><span>© 2026 · M. Yasmin Aguirre · Abogada</span><span class="soc">${ico("ig")}${ico("wa")}</span></div>
   </div>
   <div class="wa-float">${ico("wa")}</div>`;
 }
@@ -252,7 +248,7 @@ let html = `
   <div>
     <div class="kicker">Propuesta de diseño · Landing page</div>
     <h1 class="serif">Elegí la paleta de colores de tu página</h1>
-    <p>Preparé cinco propuestas de color para tu sitio. En cada página vas a ver la misma landing de ejemplo pintada con una paleta distinta, para que compares cómo se siente cada una. Los textos, nombres y la foto son de muestra: lo único que cambia entre páginas es el color.</p>
+    <p>Preparé cinco propuestas de color para tu sitio. En cada página vas a ver la misma landing de ejemplo pintada con una paleta distinta, para que compares cómo se siente cada una. Ya incluye tu nombre y tus fotos; los textos son de muestra. Lo único que cambia entre páginas es el color.</p>
     <div class="steps">
       <div class="step"><b>1</b><span>Recorré las cinco propuestas y fijate cuál te representa mejor a vos y a tu forma de trabajar.</span></div>
       <div class="step"><b>2</b><span>Pensá en tus clientes: ¿qué querés que sientan al entrar? ¿Seguridad, cercanía, exclusividad?</span></div>
@@ -279,7 +275,7 @@ PALETAS.forEach(P => {
     <div class="bar"><span></span><span></span><span></span><em>www.tusitio.com.ar</em></div>
     <div class="viewport">${site(P)}</div>
   </div>
-  <div class="pagefoot"><span>Opción ${P.id} · ${P.nombre}</span><span>Vista de escritorio · contenido de ejemplo</span></div>
+  <div class="pagefoot"><span>Opción ${P.id} · ${P.nombre}</span><span>Vista de escritorio · textos de ejemplo</span></div>
 </section>`;
 });
 
