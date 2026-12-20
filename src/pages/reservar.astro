@@ -1,0 +1,437 @@
+---
+import Base from '../layouts/Base.astro';
+import IconoWhatsapp from '../components/IconoWhatsapp.astro';
+import { turnos, sitio, formatoPrecio, politicaCancelacion, linkWhatsapp } from '../data/sitio';
+
+const motivos = [
+  { id: 'laboral', nombre: 'Laboral', detalle: 'ART, accidentes de trabajo, despidos' },
+  { id: 'salud', nombre: 'Salud', detalle: 'Obras sociales y prepagas' },
+  { id: 'jubilacion', nombre: 'Jubilación', detalle: 'ANSES, moratorias, insalubres' },
+  { id: 'otro', nombre: 'Otro tema', detalle: 'Contame tu caso' },
+];
+
+const datosCliente = {
+  turnos: turnos.map((t) => ({ ...t, precioTexto: formatoPrecio(t.precio) })),
+  whatsapp: sitio.whatsapp,
+};
+---
+
+<Base
+  titulo="Reservar turno | M. Yasmin Aguirre, abogada en La Plata"
+  descripcion="Reservá tu turno con la abogada M. Yasmin Aguirre. Asesorías laborales, previsionales y de salud, presenciales en La Plata o virtuales. Mirá costos y política de cancelación."
+>
+  <section class="cabecera-reserva">
+    <div class="contenedor angosto">
+      <span class="antetitulo">Reservar turno</span>
+      <h1>Pedí tu turno en pocos pasos</h1>
+      <p class="bajada">
+        Elegí el motivo de tu consulta para ver el costo y los horarios disponibles. Cada asesoría dura una hora y todas
+        las reservas quedan confirmadas cuando la abogada las aprueba.
+      </p>
+    </div>
+  </section>
+
+  <section class="seccion reserva">
+    <div class="contenedor angosto">
+      <form id="reserva" onsubmit="return false">
+        <!-- Paso 1 -->
+        <fieldset class="paso" id="paso-motivo">
+          <legend><span class="num">1</span> ¿Cuál es el motivo de tu consulta?</legend>
+          <div class="opciones opciones--4">
+            {
+              motivos.map((m) => (
+                <label class="opcion">
+                  <input type="radio" name="motivo" value={m.id} />
+                  <span class="opcion-nombre">{m.nombre}</span>
+                  <span class="opcion-detalle">{m.detalle}</span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+
+        <!-- Paso 2 -->
+        <fieldset class="paso" id="paso-tipo" hidden>
+          <legend><span class="num">2</span> ¿Qué tipo de asesoría necesitás?</legend>
+          <div class="opciones opciones--2" id="tipos"></div>
+          <p class="ayuda">El informe es un documento escrito con el análisis de tu caso y los pasos a seguir.</p>
+        </fieldset>
+      </form>
+
+      <!-- Paso 3 -->
+      <div class="paso resumen" id="paso-resumen" hidden aria-live="polite">
+        <h2 class="legend"><span class="num" id="num-resumen">3</span> Revisá y reservá</h2>
+
+        <div class="tarjeta detalle-turno">
+          <div class="detalle-cabecera">
+            <div>
+              <p class="tipo" id="resumen-nombre"></p>
+              <p class="desc" id="resumen-desc"></p>
+            </div>
+            <p class="precio" id="resumen-precio"></p>
+          </div>
+
+          <div class="bloque" id="bloque-pago">
+            <h3>Pago por adelantado</h3>
+            <p>Transferí el monto a esta cuenta y enviá el comprobante por WhatsApp:</p>
+            <dl class="cuenta">
+              <div><dt>CBU</dt><dd>{sitio.cbu || 'Pendiente de cargar'}</dd></div>
+              {sitio.alias && <div><dt>Alias</dt><dd>{sitio.alias}</dd></div>}
+              <div><dt>Titular</dt><dd>{sitio.titularCuenta}</dd></div>
+            </dl>
+          </div>
+
+          <div class="bloque" id="bloque-otro" hidden>
+            <h3>Costo a definir</h3>
+            <p>Contame brevemente tu tema. Antes del turno te confirmo si puedo tomar el caso y cuál es el costo.</p>
+          </div>
+
+          <div class="bloque">
+            <h3>Documentación</h3>
+            <p>
+              Enviá por WhatsApp la documentación que tengas sobre tu caso (recibos, telegramas, historia laboral, órdenes
+              médicas, respuestas de la obra social, etc.). Así aprovechamos mejor la hora de consulta.
+            </p>
+          </div>
+
+          <div class="bloque">
+            <h3>Política de cancelación</h3>
+            <ul class="lista-check">
+              {politicaCancelacion.map((p) => <li>{p}</li>)}
+            </ul>
+          </div>
+
+          <p class="aviso">
+            Tu turno queda <strong>pendiente</strong> hasta que la abogada lo apruebe. Vas a recibir la confirmación por
+            email o WhatsApp.
+          </p>
+        </div>
+
+        <!-- Calendario de Cal.com (cuando esté configurado) -->
+        <div id="calendario" class="calendario" hidden></div>
+
+        <!-- Alternativa mientras no esté configurado Cal.com -->
+        <div id="sin-calendario" class="sin-calendario" hidden>
+          <p>Escribime por WhatsApp para coordinar día y horario. El mensaje ya incluye el tipo de turno que elegiste.</p>
+          <a id="whatsapp-reserva" class="boton boton--whatsapp" href={linkWhatsapp()} target="_blank" rel="noopener">
+            <IconoWhatsapp tamano={20} /> Pedir turno por WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <noscript>
+        <p class="aviso">
+          Para reservar online necesitás tener JavaScript activado. También podés pedir tu turno
+          <a href={linkWhatsapp()}>por WhatsApp</a>.
+        </p>
+      </noscript>
+    </div>
+  </section>
+  <script type="application/json" id="datos-reserva" set:html={JSON.stringify(datosCliente)} />
+</Base>
+
+
+<script>
+  type Turno = {
+    id: string;
+    motivo: string;
+    nombre: string;
+    descripcion: string;
+    precio: number | null;
+    precioTexto: string;
+    conInforme: boolean;
+    calLink: string;
+  };
+  const datos = JSON.parse(document.getElementById('datos-reserva')!.textContent || '{}') as {
+    turnos: Turno[];
+    whatsapp: string;
+  };
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const pasoTipo = $('paso-tipo');
+  const tipos = $('tipos');
+  const resumen = $('paso-resumen');
+  const calendario = $('calendario');
+  const sinCalendario = $('sin-calendario');
+
+  function elegirMotivo(motivo: string) {
+    const opciones = datos.turnos.filter((t) => t.motivo === motivo);
+    if (opciones.length === 1) {
+      pasoTipo.hidden = true;
+      $('num-resumen').textContent = '2';
+      mostrarResumen(opciones[0]);
+      return;
+    }
+    $('num-resumen').textContent = '3';
+    resumen.hidden = true;
+    tipos.replaceChildren(
+      ...opciones.map((t) => {
+        const label = document.createElement('label');
+        label.className = 'opcion';
+        label.innerHTML = `<input type="radio" name="tipo" value="${t.id}" />
+          <span class="opcion-nombre">${t.conInforme ? 'Asesoría + informe' : 'Asesoría'}</span>
+          <span class="opcion-precio">${t.precioTexto}</span>
+          <span class="opcion-detalle">${t.descripcion}</span>`;
+        label.querySelector('input')!.addEventListener('change', () => mostrarResumen(t));
+        return label;
+      }),
+    );
+    pasoTipo.hidden = false;
+    pasoTipo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function mostrarResumen(t: Turno) {
+    $('resumen-nombre').textContent = t.nombre;
+    $('resumen-desc').textContent = t.descripcion;
+    $('resumen-precio').textContent = t.precioTexto;
+    $('bloque-pago').hidden = !(t.precio && t.precio > 0);
+    $('bloque-otro').hidden = t.precio !== null;
+
+    const mensaje = `Hola Dra. Aguirre, quisiera reservar un turno: ${t.nombre} (${t.precioTexto}).`;
+    $<HTMLAnchorElement>('whatsapp-reserva').href =
+      `https://wa.me/${datos.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+
+    if (t.calLink) {
+      sinCalendario.hidden = true;
+      calendario.hidden = false;
+      cargarCalCom(t.calLink);
+    } else {
+      calendario.hidden = true;
+      sinCalendario.hidden = false;
+    }
+    resumen.hidden = false;
+    resumen.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // Inserta el calendario de Cal.com (script oficial de embed).
+  function cargarCalCom(calLink: string) {
+    calendario.replaceChildren();
+    const w = window as any;
+    if (!w.Cal) {
+      (function (C: any, A: string, L: string) {
+        const p = function (a: any, ar: any) { a.q.push(ar); };
+        const d = C.document;
+        C.Cal = C.Cal || function (...args: any[]) {
+          const cal = C.Cal;
+          if (!cal.loaded) {
+            cal.ns = {};
+            cal.q = cal.q || [];
+            d.head.appendChild(d.createElement('script')).src = A;
+            cal.loaded = true;
+          }
+          if (args[0] === L) {
+            const api: any = function (...a: any[]) { p(api, a); };
+            const namespace = args[1];
+            api.q = api.q || [];
+            if (typeof namespace === 'string') {
+              cal.ns[namespace] = cal.ns[namespace] || api;
+              p(cal.ns[namespace], args);
+              p(cal, ['initNamespace', namespace]);
+            } else p(cal, args);
+            return;
+          }
+          p(cal, args);
+        };
+      })(window, 'https://app.cal.com/embed/embed.js', 'init');
+      w.Cal('init', { origin: 'https://app.cal.com' });
+      w.Cal('ui', { theme: 'light', cssVarsPerTheme: { light: { 'cal-brand': '#161f39' } } });
+    }
+    w.Cal('inline', { elementOrSelector: '#calendario', calLink, config: { layout: 'month_view' } });
+  }
+
+  document.querySelectorAll<HTMLInputElement>('input[name="motivo"]').forEach((input) =>
+    input.addEventListener('change', () => elegirMotivo(input.value)),
+  );
+
+  // Preselección desde otras páginas: /reservar?motivo=salud
+  const inicial = new URLSearchParams(location.search).get('motivo');
+  const radio = inicial && document.querySelector<HTMLInputElement>(`input[name="motivo"][value="${CSS.escape(inicial)}"]`);
+  if (radio) {
+    radio.checked = true;
+    elegirMotivo(radio.value);
+  }
+</script>
+
+<style>
+  .cabecera-reserva {
+    background: linear-gradient(180deg, var(--crema) 0%, #fff 100%);
+    padding-block: clamp(2.5rem, 6vw, 4rem) 0;
+  }
+  .angosto {
+    max-width: 860px;
+  }
+  .bajada {
+    font-size: 1.1rem;
+    color: var(--texto-suave);
+  }
+  .reserva {
+    padding-top: 2rem;
+  }
+  .paso {
+    border: 0;
+    padding: 0;
+    margin: 0 0 2.5rem;
+    scroll-margin-top: 90px;
+  }
+  .paso legend,
+  .legend {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--azul);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .num {
+    font-family: var(--sans);
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--azul);
+    color: #fff;
+    font-size: 0.95rem;
+    flex: none;
+  }
+  .opciones {
+    display: grid;
+    gap: 0.9rem;
+  }
+  @media (min-width: 640px) {
+    .opciones--4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .opciones--2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 900px) {
+    .opciones--4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .opciones :global(.opcion) {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1.1rem 1.2rem;
+    border: 2px solid var(--borde);
+    border-radius: 12px;
+    cursor: pointer;
+    background: #fff;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .opciones :global(.opcion:hover) {
+    border-color: var(--dorado);
+  }
+  .opciones :global(.opcion:has(input:checked)) {
+    border-color: var(--azul);
+    background: #f3f5fa;
+  }
+  .opciones :global(.opcion:has(input:focus-visible)) {
+    outline: 3px solid var(--dorado);
+    outline-offset: 2px;
+  }
+  .opciones :global(input) {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .opciones :global(.opcion-nombre) {
+    font-weight: 700;
+    color: var(--azul);
+  }
+  .opciones :global(.opcion-precio) {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--dorado);
+  }
+  .opciones :global(.opcion-detalle) {
+    font-size: 0.88rem;
+    color: var(--texto-suave);
+    line-height: 1.45;
+  }
+  .ayuda {
+    font-size: 0.9rem;
+    color: var(--texto-suave);
+    margin-top: 0.9rem;
+  }
+  .detalle-turno {
+    margin-bottom: 1.75rem;
+  }
+  .detalle-cabecera {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--borde);
+    padding-bottom: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .tipo {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    color: var(--azul);
+    margin: 0;
+  }
+  .desc {
+    color: var(--texto-suave);
+    margin: 0.25rem 0 0;
+    font-size: 0.95rem;
+  }
+  .precio {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--dorado);
+    margin: 0;
+  }
+  .bloque {
+    margin-bottom: 1.25rem;
+  }
+  .bloque h3 {
+    font-family: var(--sans);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+  }
+  .bloque p {
+    margin-bottom: 0.5rem;
+    font-size: 0.97rem;
+  }
+  .cuenta {
+    margin: 0;
+    background: var(--crema);
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .cuenta div {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .cuenta dt {
+    font-weight: 600;
+    min-width: 4.5rem;
+  }
+  .cuenta dd {
+    margin: 0;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  }
+  .calendario {
+    min-height: 600px;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    overflow: hidden;
+  }
+  .sin-calendario {
+    background: var(--crema);
+    border-radius: var(--radio);
+    padding: 1.5rem;
+  }
+</style>

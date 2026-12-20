@@ -1,0 +1,178 @@
+---
+import { sitio, linkInstagram } from '../data/sitio';
+import IconoInstagram from './IconoInstagram.astro';
+const enlaces = [
+  { href: '/#areas', texto: 'Áreas' },
+  { href: '/#sobre-mi', texto: 'Sobre mí' },
+  { href: '/#honorarios', texto: 'Honorarios' },
+  { href: '/#horarios', texto: 'Horarios' },
+  { href: '/#preguntas', texto: 'Preguntas' },
+];
+---
+
+<header class="encabezado-sitio">
+  <div class="contenedor barra">
+    <a class="marca" href="/">
+      <span class="marca-nombre">{sitio.nombre}</span>
+      <span class="marca-titulo">Abogada · La Plata</span>
+    </a>
+    <div class="derecha">
+    <a class="instagram" href={linkInstagram} target="_blank" rel="noopener" aria-label={`Instagram @${sitio.instagram}`} title={`@${sitio.instagram}`}>
+      <IconoInstagram />
+    </a>
+    <nav aria-label="Principal">
+      <details class="menu">
+        <summary aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </summary>
+        <ul>
+          {enlaces.map((e) => <li><a href={e.href}>{e.texto}</a></li>)}
+          <li><a class="boton boton--principal" href="/reservar">Reservar turno</a></li>
+        </ul>
+      </details>
+    </nav>
+    </div>
+  </div>
+</header>
+
+<style>
+  .encabezado-sitio {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--borde);
+  }
+  .barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 72px;
+  }
+  .marca {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+  .marca-nombre {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: var(--azul);
+  }
+  .marca-titulo {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--dorado);
+    font-weight: 600;
+  }
+  .derecha {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .instagram {
+    order: 2;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    color: var(--azul);
+    border-radius: 50%;
+  }
+  .instagram:hover {
+    color: var(--dorado);
+  }
+  @media (max-width: 899px) {
+    .instagram {
+      order: -1;
+    }
+  }
+  .menu summary {
+    list-style: none;
+    cursor: pointer;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-content: center;
+    gap: 5px;
+  }
+  .menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .menu summary span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--azul);
+  }
+  .menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 1rem 1.25rem 1.5rem;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 72px;
+    background: #fff;
+    border-bottom: 1px solid var(--borde);
+    display: grid;
+    gap: 0.25rem;
+  }
+  .menu a:not(.boton) {
+    display: block;
+    padding: 0.6rem 0;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .menu .boton {
+    margin-top: 0.5rem;
+    width: 100%;
+  }
+  @media (min-width: 900px) {
+    .menu summary {
+      display: none;
+    }
+    .menu ul,
+    .menu:not([open]) ul {
+      display: flex;
+      position: static;
+      padding: 0;
+      border: 0;
+      align-items: center;
+      gap: 1.6rem;
+      background: none;
+    }
+    .menu a:not(.boton) {
+      padding: 0;
+      font-size: 0.95rem;
+    }
+    .menu a:not(.boton):hover {
+      color: var(--dorado);
+    }
+    .menu .boton {
+      margin: 0;
+      width: auto;
+      padding: 0.6rem 1.2rem;
+    }
+  }
+</style>
+
+<script>
+  // En escritorio el menú siempre está visible; en celular se cierra al tocar un enlace.
+  const menu = document.querySelector<HTMLDetailsElement>('.menu');
+  const mq = window.matchMedia('(min-width: 900px)');
+  const sync = () => {
+    if (menu) menu.open = mq.matches;
+  };
+  sync();
+  mq.addEventListener('change', sync);
+  menu?.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => {
+      if (!mq.matches && menu) menu.open = false;
+    }),
+  );
+</script>

@@ -1,0 +1,88 @@
+---
+import { sitio, areas, linkWhatsapp, linkInstagram } from '../data/sitio';
+const anio = new Date().getFullYear();
+---
+
+<footer class="pie">
+  <div class="contenedor columnas">
+    <div>
+      <p class="pie-nombre">{sitio.nombre}</p>
+      <p>Abogada. Atención presencial en La Plata y virtual en todo el país.</p>
+      <p class="matricula">{sitio.matricula}</p>
+    </div>
+    <div>
+      <p class="pie-titulo">Áreas</p>
+      <ul>
+        {areas.map((a) => <li><a href={`/${a.slug}`}>{a.nombre}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <p class="pie-titulo">Contacto</p>
+      <ul>
+        <li><a href={linkWhatsapp()} target="_blank" rel="noopener">WhatsApp {sitio.whatsappVisible}</a></li>
+        <li><a href={linkInstagram} target="_blank" rel="noopener">Instagram @{sitio.instagram}</a></li>
+        <li>{sitio.zona}</li>
+        <li><a href="/reservar">Reservar turno</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="contenedor legal">
+    <p>© {anio} {sitio.estudio}. La información de este sitio es general y no reemplaza el asesoramiento sobre tu caso concreto.</p>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    background: var(--azul);
+    color: #c9cdd8;
+    padding: 3.5rem 0 5.5rem;
+    font-size: 0.95rem;
+  }
+  .columnas {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 800px) {
+    .columnas {
+      grid-template-columns: 1.4fr 1fr 1fr;
+    }
+  }
+  .pie-nombre {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+  .pie-titulo {
+    color: var(--dorado);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.8rem;
+  }
+  .matricula {
+    font-size: 0.85rem;
+    color: #9aa0b3;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.45rem;
+  }
+  a {
+    color: #fff;
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--dorado-claro);
+  }
+  .legal {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    font-size: 0.82rem;
+    color: #9aa0b3;
+  }
+</style>

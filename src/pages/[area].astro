@@ -1,0 +1,190 @@
+---
+import Base from '../layouts/Base.astro';
+import IconoWhatsapp from '../components/IconoWhatsapp.astro';
+import { areas, turnos, formatoPrecio, linkWhatsapp, sitio, type Area } from '../data/sitio';
+
+export function getStaticPaths() {
+  return areas.map((area) => ({ params: { area: area.slug }, props: { area } }));
+}
+
+const { area } = Astro.props as { area: Area };
+
+// Textos propios de cada página de área (SEO local).
+const contenido: Record<string, { titulo: string; descripcion: string; h1: string; intro: string[]; cuando: string[]; motivo: string }> = {
+  laboral: {
+    titulo: 'Abogada laboral en La Plata: reclamos a ART y despidos | M. Yasmin Aguirre',
+    descripcion:
+      'Abogada laboral en La Plata. Reclamos a ART por accidentes de trabajo y enfermedades profesionales, despidos e indemnizaciones. Primera asesoría laboral sin costo.',
+    h1: 'Abogada laboral en La Plata: ART y despidos',
+    intro: [
+      'Si tuviste un accidente de trabajo, una enfermedad vinculada a tu trabajo o te despidieron, es importante que conozcas tus derechos antes de firmar cualquier cosa.',
+      'En la primera asesoría analizamos tu caso, la documentación que tenés y los pasos a seguir. La asesoría laboral no tiene costo.',
+    ],
+    cuando: [
+      'Tuviste un accidente en el trabajo o en el trayecto, y la ART rechazó el caso, te dio el alta antes de tiempo o no te reconoce la incapacidad.',
+      'Tenés una enfermedad que creés que está relacionada con tu trabajo.',
+      'Te despidieron y querés saber si la indemnización que te ofrecen es correcta.',
+      'Recibiste un telegrama o una carta documento y no sabés cómo responder.',
+    ],
+    motivo: 'laboral',
+  },
+  previsional: {
+    titulo: 'Abogada previsional en La Plata: jubilaciones y ANSES | M. Yasmin Aguirre',
+    descripcion:
+      'Abogada previsional en La Plata. Jubilaciones por trabajo insalubre para choferes y recolectores, moratorias y planificación previsional en ANSES. Atención presencial y virtual.',
+    h1: 'Abogada previsional en La Plata: jubilaciones en ANSES',
+    intro: [
+      'Jubilarse requiere reunir años de aportes y edad, y cada caso tiene sus particularidades. Una buena planificación evita demoras y rechazos.',
+      'Te ayudo a revisar tu historia laboral, ver qué opciones tenés y hacer el trámite ante ANSES.',
+    ],
+    cuando: [
+      'Sos chofer o recolector de residuos y querés iniciar tu jubilación por trabajo insalubre.',
+      'Te faltan años de aportes y querés saber si podés acceder a una moratoria.',
+      'Querés planificar tu jubilación con tiempo para no tener sorpresas.',
+    ],
+    motivo: 'jubilacion',
+  },
+  salud: {
+    titulo: 'Abogada de salud en La Plata: reclamos a obras sociales y prepagas | M. Yasmin Aguirre',
+    descripcion:
+      'Reclamos a obras sociales y prepagas por falta de cobertura de medicación, tratamientos, cirugías y discapacidad. Abogada en La Plata con atención virtual en todo el país.',
+    h1: 'Reclamos a obras sociales y prepagas',
+    intro: [
+      'Cuando una obra social o prepaga niega o demora una cobertura, cada día cuenta. Existen herramientas legales para exigir que se cumpla con tu derecho a la salud.',
+      'Te asesoro sobre cómo reclamar y te acompaño en el proceso.',
+    ],
+    cuando: [
+      'Tu obra social o prepaga no cubre una medicación, un tratamiento o una cirugía.',
+      'Tenés certificado de discapacidad y te niegan prestaciones.',
+      'Te vas a jubilar y querés conservar tu obra social o prepaga.',
+    ],
+    motivo: 'salud',
+  },
+};
+
+const c = contenido[area.slug];
+const tiposTurno = turnos.filter((t) => t.motivo === c.motivo);
+
+const servicioSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: area.nombre,
+  serviceType: area.nombre,
+  description: c.descripcion,
+  provider: { '@id': `${sitio.url}/#estudio` },
+  areaServed: [
+    { '@type': 'City', name: 'La Plata' },
+    { '@type': 'Country', name: 'Argentina' },
+  ],
+  offers: tiposTurno
+    .filter((t) => t.precio !== null)
+    .map((t) => ({ '@type': 'Offer', name: t.nombre, price: t.precio, priceCurrency: 'ARS' })),
+};
+---
+
+<Base titulo={c.titulo} descripcion={c.descripcion} schemaExtra={[servicioSchema]}>
+  <section class="cabecera-area">
+    <div class="contenedor">
+      <nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> / <span>{area.nombre}</span></nav>
+      <span class="antetitulo">{area.nombre}</span>
+      <h1>{c.h1}</h1>
+      {c.intro.map((p) => <p class="bajada">{p}</p>)}
+      <div class="botones">
+        <a class="boton boton--principal" href={`/reservar?motivo=${c.motivo}`}>Reservar turno</a>
+        <a class="boton boton--whatsapp" href={linkWhatsapp(area.mensajeWhatsapp)} target="_blank" rel="noopener"><IconoWhatsapp tamano={20} /> Consultar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor dos-columnas">
+      <div>
+        <h2>¿En qué casos te puedo ayudar?</h2>
+        <ul class="lista-check">
+          {area.temas.map((t) => <li>{t}</li>)}
+        </ul>
+        {area.aclaracion && <p class="aviso">{area.aclaracion}</p>}
+
+        <h2 class="separado">Consultame si…</h2>
+        <ul class="lista-check">
+          {c.cuando.map((t) => <li>{t}</li>)}
+        </ul>
+      </div>
+      <aside class="tarjeta precios">
+        <h3>Primera asesoría</h3>
+        <p class="nota">Una hora, presencial en La Plata o virtual.</p>
+        <ul>
+          {
+            tiposTurno.map((t) => (
+              <li>
+                <span>{t.nombre}</span>
+                <strong>{formatoPrecio(t.precio)}</strong>
+              </li>
+            ))
+          }
+        </ul>
+        <a class="boton boton--principal ancho" href={`/reservar?motivo=${c.motivo}`}>Reservar turno</a>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cabecera-area {
+    background: linear-gradient(180deg, var(--crema) 0%, #fff 100%);
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .cabecera-area h1 {
+    max-width: 760px;
+  }
+  .bajada {
+    font-size: 1.1rem;
+    color: var(--texto-suave);
+    max-width: 680px;
+  }
+  .migas {
+    font-size: 0.88rem;
+    color: var(--texto-suave);
+    margin-bottom: 1.25rem;
+  }
+  .botones {
+    margin-top: 1.75rem;
+  }
+  .dos-columnas {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  @media (min-width: 900px) {
+    .dos-columnas {
+      grid-template-columns: 1.6fr 1fr;
+      gap: 4rem;
+    }
+    .precios {
+      position: sticky;
+      top: 100px;
+    }
+  }
+  .separado {
+    margin-top: 2.5rem;
+  }
+  .precios ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+  }
+  .precios li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--borde);
+  }
+  .nota {
+    color: var(--texto-suave);
+    font-size: 0.92rem;
+  }
+  .ancho {
+    width: 100%;
+  }
+</style>
