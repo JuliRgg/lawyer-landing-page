@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paleta de colores — Landing abogada</title>
+<link rel="stylesheet" href="css/tokens.css">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: Georgia, "Times New Roman", serif; background: var(--color-fondo); color: var(--color-texto); }
+  .sans { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 48px 24px; }
+  h2 { color: var(--color-primario); font-size: 1.6rem; margin-bottom: 8px; }
+  .lead { color: var(--color-texto-suave); margin-bottom: 28px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+  .swatch { background: var(--color-superficie); border: 1px solid var(--color-borde); border-radius: 10px; overflow: hidden; }
+  .chip { height: 96px; }
+  .meta { padding: 12px 14px; font-size: .85rem; }
+  .meta b { display: block; color: var(--color-primario); margin-bottom: 2px; }
+  .meta code { color: var(--color-texto-suave); }
+
+  .hero { background: var(--color-primario); color: var(--color-texto-invertido); }
+  .hero .wrap { padding: 72px 24px; }
+  .eyebrow { color: var(--color-acento); letter-spacing: .15em; text-transform: uppercase; font-size: .8rem; }
+  .hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; margin: 12px 0 16px; max-width: 18ch; }
+  .rule { width: 64px; height: 2px; background: var(--color-acento); margin-bottom: 20px; }
+  .hero p { max-width: 52ch; opacity: .9; margin-bottom: 32px; line-height: 1.6; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px; font-weight: 600; font-size: 1rem; text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: background .2s, color .2s; }
+  .btn svg { width: 20px; height: 20px; }
+  .btn:focus-visible { outline: 3px solid var(--color-foco); outline-offset: 3px; }
+  .btn-wa { background: var(--wa-verde); color: var(--wa-texto); }
+  .btn-wa:hover { background: var(--wa-verde-hover); }
+  .btn-outline-gold { border-color: var(--color-acento); color: var(--color-texto-invertido); background: transparent; }
+  .btn-outline-gold:hover { background: var(--color-acento); color: var(--color-primario); }
+  .btn-outline-navy { border-color: var(--color-primario); color: var(--color-primario); background: transparent; }
+  .btn-outline-navy:hover { background: var(--color-primario); color: var(--color-texto-invertido); }
+  .btn-ig { border-color: var(--color-primario); color: var(--color-primario); background: var(--color-superficie); }
+  .btn-ig:hover { background: var(--ig-gradiente); color: #fff; border-color: transparent; }
+  .btn-ig:hover .ig-glyph { fill: #fff; }
+
+  .section-alt { background: var(--color-borde); }
+  .card { background: var(--color-superficie); border-radius: 12px; padding: 28px; border-top: 3px solid var(--color-acento); }
+  .card h3 { color: var(--color-primario); margin-bottom: 8px; }
+  .card p { color: var(--color-texto-suave); line-height: 1.6; }
+
+  footer { background: var(--color-primario); color: var(--color-texto-invertido); }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; padding: 28px 24px; flex-wrap: wrap; gap: 12px; }
+  footer a { color: var(--color-texto-invertido); display: inline-flex; }
+  footer svg { width: 24px; height: 24px; fill: currentColor; }
+
+  .wa-float { position: fixed; right: 24px; bottom: 24px; width: 60px; height: 60px; border-radius: 50%; background: var(--wa-verde); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(27,42,65,.35); }
+  .wa-float svg { width: 32px; height: 32px; fill: #fff; }
+  .wa-float:hover { background: var(--wa-verde-hover); }
+
+  .ratio { display: flex; height: 40px; border-radius: 8px; overflow: hidden; margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#FEDA75"/><stop offset=".25" stop-color="#FA7E1E"/><stop offset=".5" stop-color="#D62976"/><stop offset=".75" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/>
+    </linearGradient>
+    <symbol id="wa" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.03c-.24.68-1.42 1.32-1.95 1.36-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.93-4.66-4.11-.13-.18-1.11-1.48-1.11-2.82s.7-2 .95-2.27c.25-.27.54-.34.72-.34l.52.01c.17.01.39-.06.61.47.23.54.77 1.88.84 2.02.07.13.11.29.02.47-.09.18-.13.29-.27.45-.13.16-.28.35-.4.47-.13.13-.27.28-.12.55.16.27.7 1.15 1.5 1.86 1.03.92 1.9 1.2 2.17 1.34.27.13.43.11.58-.07.16-.18.67-.78.85-1.05.18-.27.36-.22.61-.13.25.09 1.58.75 1.85.88.27.13.45.2.52.31.07.11.07.65-.17 1.33z"/></symbol>
+    <symbol id="ig" viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.88 5.88 0 0 0-2.13 1.38A5.88 5.88 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13a5.88 5.88 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.88 5.88 0 0 0 2.13-1.38 5.88 5.88 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.88 5.88 0 0 0-1.38-2.13A5.88 5.88 0 0 0 19.86.63C19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></symbol>
+  </defs>
+</svg>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow sans">Estudio jurídico · Vista previa de paleta</span>
+    <h1>Te acompaño a resolver tu caso con claridad</h1>
+    <div class="rule"></div>
+    <p class="sans">Azul marino para transmitir confianza y autoridad, dorado champagne como detalle de prestigio, y el verde de WhatsApp como único color saturado: el ojo va directo a la acción.</p>
+    <div class="actions sans">
+      <a class="btn btn-wa" href="#"><svg fill="currentColor"><use href="#wa"/></svg>Escribime por WhatsApp</a>
+      <a class="btn btn-outline-gold" href="#">Ver servicios</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap sans">
+    <h2>Paleta de marca</h2>
+    <p class="lead">Concepto “Confianza serena”: autoridad + cercanía.</p>
+    <div class="grid">
+      <div class="swatch"><div class="chip" style="background:#1B2A41"></div><div class="meta"><b>Azul marino · primario</b><code>#1B2A41</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#B08D57"></div><div class="meta"><b>Dorado champagne · acento</b><code>#B08D57</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#8A6A3B"></div><div class="meta"><b>Dorado oscuro · texto</b><code>#8A6A3B</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#F8F5EF"></div><div class="meta"><b>Marfil · fondo</b><code>#F8F5EF</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#E7E1D6"></div><div class="meta"><b>Arena · bordes</b><code>#E7E1D6</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#2B2B2B"></div><div class="meta"><b>Grafito · texto</b><code>#2B2B2B</code></div></div>
+    </div>
+
+    <h2 style="margin-top:40px">Canales de contacto</h2>
+    <p class="lead">WhatsApp convierte; Instagram genera confianza.</p>
+    <div class="grid">
+      <div class="swatch"><div class="chip" style="background:#25D366"></div><div class="meta"><b>WhatsApp · CTA principal</b><code>#25D366</code> + texto <code>#0B2E1F</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#075E54"></div><div class="meta"><b>WhatsApp oscuro · alternativa</b><code>#075E54</code> + texto blanco</div></div>
+      <div class="swatch"><div class="chip" style="background:var(--ig-gradiente)"></div><div class="meta"><b>Instagram · gradiente oficial</b>solo glifo u hover</div></div>
+      <div class="swatch"><div class="chip" style="background:#C13584"></div><div class="meta"><b>Instagram · sólido</b><code>#C13584</code></div></div>
+    </div>
+
+    <h2 style="margin-top:40px">Proporción 60 · 30 · 10</h2>
+    <div class="ratio">
+      <div style="flex:60;background:#F8F5EF;border:1px solid #E7E1D6"></div>
+      <div style="flex:30;background:#1B2A41"></div>
+      <div style="flex:6;background:#B08D57"></div>
+      <div style="flex:4;background:#25D366"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap">
+    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">
+      <div class="card"><h3>Derecho de familia</h3><p class="sans">Tarjeta blanca sobre fondo arena, con filete dorado como detalle de prestigio.</p></div>
+      <div class="card"><h3>Sobre mí</h3><p class="sans" style="margin-bottom:20px">El botón de Instagram tiene menos peso que WhatsApp: outline con el glifo en gradiente.</p>
+        <div class="actions sans">
+          <a class="btn btn-ig" href="#"><svg class="ig-glyph" fill="url(#igGrad)"><use href="#ig"/></svg>Seguime en Instagram</a>
+          <a class="btn btn-outline-navy" href="#">Conocer más</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="sans">
+  <div class="wrap">
+    <span>© 2026 · Estudio jurídico</span>
+    <span style="display:flex;gap:16px">
+      <a href="#" aria-label="Instagram"><svg><use href="#ig"/></svg></a>
+      <a href="#" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
+    </span>
+  </div>
+</footer>
+
+<a class="wa-float" href="#" aria-label="Contactar por WhatsApp"><svg><use href="#wa"/></svg></a>
+</body>
+</html>

@@ -1,0 +1,33 @@
+/* =========================================================
+   Paleta de colores — Landing page abogada
+   Concepto: "Confianza serena" — autoridad + calidez
+   Contrastes verificados según WCAG 2.1
+   ========================================================= */
+:root {
+  /* --- Marca --- */
+  --color-primario:        #1B2A41; /* Azul marino profundo: confianza, autoridad, seriedad */
+  --color-primario-hover:  #24385A;
+  --color-acento:          #B08D57; /* Dorado champagne: prestigio. Solo sobre azul o como detalle decorativo */
+  --color-acento-texto:    #8A6A3B; /* Dorado oscuro: versión legible del acento sobre fondo claro (4.59:1) */
+
+  /* --- Neutros --- */
+  --color-fondo:           #F8F5EF; /* Marfil: más cálido y cercano que el blanco puro */
+  --color-superficie:      #FFFFFF; /* Tarjetas */
+  --color-borde:           #E7E1D6; /* Arena: separadores y fondos de sección alternos */
+  --color-texto:           #2B2B2B; /* Grafito: cuerpo de texto (13:1 sobre marfil) */
+  --color-texto-suave:     #5C5C5C; /* Textos secundarios (6.15:1 sobre marfil) */
+  --color-texto-invertido: #F8F5EF; /* Texto sobre azul marino (13.27:1) */
+
+  /* --- WhatsApp (canal principal de conversión) --- */
+  --wa-verde:              #25D366; /* Verde oficial de WhatsApp */
+  --wa-verde-hover:        #1EBE5D;
+  --wa-texto:              #0B2E1F; /* Texto sobre el verde (7.43:1). El blanco NO pasa (1.98:1) */
+  --wa-verde-oscuro:       #075E54; /* Alternativa con texto blanco (7.67:1) */
+
+  /* --- Instagram (canal secundario) --- */
+  --ig-gradiente: linear-gradient(45deg, #FEDA75 0%, #FA7E1E 25%, #D62976 50%, #962FBF 75%, #4F5BD5 100%);
+  --ig-magenta:            #C13584; /* Color sólido de respaldo (5.11:1 con blanco) */
+
+  /* --- Estados --- */
+  --color-foco:            #B08D57; /* Anillo de foco visible para teclado */
+}
