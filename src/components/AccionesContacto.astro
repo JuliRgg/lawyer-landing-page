@@ -59,6 +59,19 @@ import { linkWhatsapp, linkInstagram } from '../data/sitio';
     background: var(--whatsapp);
     color: #fff;
   }
+  /* Pantallas angostas (320–380 px): achico separaciones y relleno para que los tres entren en una línea */
+  @media (max-width: 380px) {
+    .acciones {
+      gap: 0.5rem;
+    }
+    .acciones .boton {
+      padding-inline: 1rem;
+    }
+    .circulo {
+      width: 48px;
+      height: 48px;
+    }
+  }
   .circulo--instagram {
     background: var(--azul-noche);
     border: 1.5px solid var(--dorado);

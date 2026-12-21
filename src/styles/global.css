@@ -40,6 +40,7 @@ body {
   line-height: 1.65;
   color: var(--texto);
   background: var(--marfil);
+  overflow-x: clip; /* respaldo: que nada genere scroll horizontal */
 }
 
 img {
@@ -83,7 +84,8 @@ a {
 }
 
 .contenedor {
-  width: min(100% - 2.5rem, var(--ancho));
+  /* Margen lateral de 1.25rem, más la zona segura de los celulares con notch (en horizontal) */
+  width: min(100% - 2.5rem - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px), var(--ancho));
   margin-inline: auto;
 }
 
