@@ -56,7 +56,7 @@ src/
   layouts/Base.astro     ← <head> con SEO (title, description, canonical, Open Graph),
                            datos estructurados schema.org y botón flotante de WhatsApp
   components/            ← Encabezado, Pie, íconos de WhatsApp e Instagram
-  pages/index.astro      ← inicio: portada, áreas, pasos, sobre mí, honorarios, horarios, FAQ, contacto
+  pages/index.astro      ← inicio: portada, áreas, pasos, sobre mí, horarios, FAQ, contacto
   pages/[area].astro     ← páginas /laboral, /previsional y /salud (textos SEO por área)
   pages/reservar.astro   ← flujo de reserva: motivo → con/sin informe → resumen, pago y calendario
   styles/global.css      ← variables de color y estilos compartidos (botones, tarjetas, etc.)
@@ -69,8 +69,9 @@ Fuera de Astro, en la raíz, hay una propuesta de paletas hecha antes del sitio 
 ### Reglas del código
 
 - **Datos en `src/data/sitio.ts`**, no repetidos en las páginas. Si cambia un precio, un horario o el WhatsApp, se cambia ahí y se actualiza todo el sitio.
-- **Colores en variables CSS** de `src/styles/global.css` (`--azul`, `--dorado`, `--coral`, `--magenta`, `--whatsapp`, etc.). No pongas colores sueltos en los componentes.
-- Botones: `.boton` más una variante (`--principal` para reservar, `--whatsapp`, `--instagram`, `--borde`).
+- **Colores en variables CSS** de `src/styles/global.css` (`--azul`, `--dorado`, `--dorado-texto`, `--marfil`, `--arena`, `--texto`, `--whatsapp`, etc.). No pongas colores sueltos en los componentes.
+- Botones: `.boton` más una variante (`--principal` para reservar, `--whatsapp`, `--instagram`, `--borde`). En la portada y en contacto, WhatsApp e Instagram son botones redondos solo con el logo (componente `AccionesContacto.astro`).
+- Fondos oscuros: la clase `.oscuro` (header, portada, contacto) adapta títulos, etiquetas y botones al azul.
 - Imágenes siempre con `<Image>` de `astro:assets` y un `alt` descriptivo.
 - Mantené el sitio liviano: nada de frameworks de JavaScript (React, Vue) ni librerías pesadas para lo que se resuelve con HTML y CSS.
 - Accesibilidad: contraste suficiente (el texto sobre el verde de WhatsApp va oscuro, `#0b2e1f`), foco visible y botones de al menos 44 px.
@@ -84,8 +85,11 @@ Fuera de Astro, en la raíz, hay una propuesta de paletas hecha antes del sitio 
 
 ## Decisiones tomadas
 
-- Colores pedidos por Julian: botones de **Reservar en rojo coral** (`#e5574d`), **Instagram en magenta suave** (`#c8559a`), **WhatsApp en su verde** (`#25d366`). La base es azul marino `#161f39` y dorado `#b08d57`.
-- La propuesta de `docs/paleta-de-colores.md` recomienda evitar el rojo; la paleta final la elige Yasmin. Si cambia, se ajustan las variables de `global.css`.
+- **Paleta "Confianza serena"**, elegida por Yasmin (ver `docs/paleta-de-colores.md` y la página 2 de `propuesta/Propuesta-paletas-landing.pdf`): azul marino `#1b2a41` (header, portada, contacto, pie), dorado champagne `#b08d57` (líneas, bordes, detalles), marfil `#f8f5ef` (fondo general), arena `#e7e1d6` ("Sobre mí"), grafito `#2b2b2b` (texto) y verde WhatsApp `#25d366`.
+- El dorado `#b08d57` no se lee como texto chico sobre fondos claros (2.84:1). Sobre marfil, blanco o arena se usa `--dorado-texto` (`#7a5c30`); el dorado original solo sobre azul.
+- **"Reservar turno"**: azul con texto blanco sobre fondos claros; con borde dorado sobre fondos azules. El dorado no se usa como fondo fijo de botón, para no competir con WhatsApp.
+- **Instagram**: logo con el degradé oficial (botón redondo blanco, e ícono del menú con animación al pasar el mouse). **WhatsApp**: círculo verde con el logo blanco.
+- **Honorarios**: no hay sección de precios en la página principal; los precios se muestran en `/reservar` (y en la tarjeta de cada página de área).
 
 ## Pendientes
 
