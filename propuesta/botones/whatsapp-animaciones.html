@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animaciones para el botón de WhatsApp</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Montserrat, system-ui, sans-serif; background: #F7F5F1; color: #2B2B2B; padding: 40px 24px 80px; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .kick { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #8A6A3B; font-weight: 600; }
+  h1 { font-family: "Playfair Display", Georgia, serif; color: #1B2A41; font-size: 34px; margin: 6px 0 10px; }
+  .lead { max-width: 760px; line-height: 1.6; color: #4A4A4A; margin-bottom: 18px; }
+  .bar { display: flex; gap: 10px; align-items: center; margin-bottom: 26px; font-size: 14px; }
+  .bar button { font: inherit; font-weight: 600; border: 2px solid #1B2A41; background: #fff; color: #1B2A41; border-radius: 99px; padding: 8px 16px; cursor: pointer; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+  .card { background: #fff; border: 1px solid #E5DFD4; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+  .stage { background: #1B2A41; height: 170px; display: grid; place-items: center; position: relative; }
+  .stage small { position: absolute; left: 12px; bottom: 10px; font-size: 11px; color: #A7B0BE; letter-spacing: .08em; }
+  .body { padding: 16px 18px 18px; }
+  .body h3 { color: #1B2A41; font-size: 17px; margin-bottom: 6px; }
+  .body h3 span { color: #8A6A3B; margin-right: 4px; }
+  .body p { font-size: 14px; line-height: 1.55; color: #4A4A4A; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag { font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 99px; }
+  .t-star { background: #1B2A41; color: #E8CF9F; } .t-ok { background: #E3F4EA; color: #1E6B3E; } .t-mid { background: #F4EEDF; color: #7A5A26; } .t-use { background: #EEF1F6; color: #2E4057; }
+
+  /* ---------- botón base (como el actual) ---------- */
+  .wa { --p: 0%; position: relative; width: 56px; height: 56px; border-radius: 50%; background: #25D366; display: grid; place-items: center; cursor: pointer; border: 0; transition: transform .3s ease, box-shadow .3s ease, width .35s ease; text-decoration: none; }
+  .wa svg { width: 30px; height: 30px; fill: #fff; transition: transform .6s ease; flex: none; }
+  .wa:focus-visible { outline: 3px solid #E8CF9F; outline-offset: 4px; }
+
+  /* 1. Elevación */
+  .a1:hover, .a1.on { transform: translateY(-5px); box-shadow: 0 12px 22px rgba(0,0,0,.45); }
+  /* 2. Halo verde */
+  .a2:hover, .a2.on { transform: scale(1.06); box-shadow: 0 0 0 7px rgba(37,211,102,.22), 0 0 26px rgba(37,211,102,.65); }
+  /* 3. Onda */
+  .a3::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25D366; opacity: 0; }
+  .a3:hover::after, .a3.on::after { animation: rip 1.3s ease-out 3; }
+  @keyframes rip { from { transform: scale(1); opacity: .9; } to { transform: scale(1.8); opacity: 0; } }
+  /* 4. Vibración de llamada */
+  .a4:hover svg, .a4.on svg { animation: ring .8s ease-in-out; }
+  @keyframes ring { 0%,100% { transform: rotate(0); } 10%,30%,50% { transform: rotate(-14deg); } 20%,40%,60% { transform: rotate(14deg); } 70% { transform: rotate(0); } }
+  /* 5. Rebote */
+  .a5:hover, .a5.on { animation: bounce .8s ease; }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 30% { transform: translateY(-12px); } 50% { transform: translateY(0); } 65% { transform: translateY(-5px); } 80% { transform: translateY(0); } }
+  /* 6. Globo «escribiendo» */
+  .bubble { position: absolute; right: 64px; top: 50%; transform: translate(8px, -50%); opacity: 0; pointer-events: none; background: #fff; color: #1B2A41; font-size: 14px; font-weight: 600; padding: 9px 14px; border-radius: 16px 16px 4px 16px; white-space: nowrap; display: flex; align-items: center; gap: 8px; box-shadow: 0 6px 16px rgba(0,0,0,.25); transition: opacity .3s, transform .3s; }
+  .bubble i { width: 6px; height: 6px; border-radius: 50%; background: #25D366; display: inline-block; animation: dot 1.2s infinite; }
+  .bubble i:nth-child(2) { animation-delay: .2s; } .bubble i:nth-child(3) { animation-delay: .4s; }
+  @keyframes dot { 0%,60%,100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-4px); opacity: 1; } }
+  .a6:hover .bubble, .a6.on .bubble { opacity: 1; transform: translate(0, -50%); }
+  /* 7. Se abre en píldora */
+  .a7 { justify-content: start; padding-left: 13px; display: flex; align-items: center; overflow: hidden; }
+  .a7 .lbl { color: #0B2E1F; font-weight: 700; font-size: 16px; white-space: nowrap; opacity: 0; margin-left: 10px; transition: opacity .25s .1s; }
+  .a7:hover, .a7.on { width: 200px; border-radius: 99px; }
+  .a7:hover .lbl, .a7.on .lbl { opacity: 1; }
+  .a7:hover svg, .a7.on svg { fill: #0B2E1F; }
+  /* 8. Aro dorado que se dibuja */
+  @property --p { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+  .ringwrap { --p: 0%; width: 68px; height: 68px; border-radius: 50%; padding: 2px; display: grid; place-items: center; transition: --p .6s ease;
+              background: conic-gradient(#B08D57 0 var(--p), rgba(176,141,87,.18) var(--p) 100%); cursor: pointer; }
+  .ringwrap .gap { width: 100%; height: 100%; border-radius: 50%; background: #1B2A41; display: grid; place-items: center; }
+  .ringwrap:hover, .ringwrap.on { --p: 100%; }
+  /* 9. Giro del logo */
+  .a9:hover svg, .a9.on svg { transform: rotateY(360deg); }
+  /* 10. Destello */
+  .a10 { overflow: hidden; }
+  .a10::before { content: ""; position: absolute; top: -20%; left: 0; width: 40%; height: 140%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.75), transparent); transform: translateX(-160%) rotate(20deg); }
+  .a10:hover::before, .a10.on::before { transition: transform .7s ease; transform: translateX(360%) rotate(20deg); }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  .note { margin-top: 28px; background: #fff; border: 1px solid #E5DFD4; border-left: 4px solid #B08D57; border-radius: 10px; padding: 18px 20px; line-height: 1.6; font-size: 14.5px; }
+  .note b { color: #1B2A41; }
+  .note ul { margin: 8px 0 0 18px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="wa" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.03c-.24.68-1.42 1.320-1.95 1.36-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.93-4.66-4.11-.13-.18-1.110-1.48-1.11-2.82s.7-2 .95-2.27c.25-.27.54-.34.72-.34l.52.01c.17.01.39-.06.61.47.23.54.77 1.88.84 2.02.07.13.11.29.02.47-.09.18-.13.29-.27.45-.13.16-.28.35-.4.47-.13.13-.27.28-.12.55.16.27.7 1.15 1.5 1.86 1.03.92 1.9 1.2 2.17 1.34.27.13.43.11.58-.07.16-.18.67-.78.85-1.05.18-.27.36-.22.61-.13.25.09 1.58.75 1.85.88.27.13.45.2.52.31.07.11.07.65-.17 1.33z"/></symbol></defs></svg>
+<div class="wrap">
+  <div class="kick">M. Yasmin Aguirre · Botón de WhatsApp</div>
+  <h1>10 animaciones para el logo de WhatsApp</h1>
+  <p class="lead">Cada tarjeta muestra el botón verde que tenés hoy. La animación se reproduce sola cada 3 segundos y también al pasar el mouse por el botón. Debajo de cada una te indico si me parece buena para la marca y si conviene más para el botón de la presentación o para el botón flotante.</p>
+  <div class="bar"><button id="toggle" type="button">Pausar la reproducción automática</button><span style="color:#8A7D6B">Pausada, solo se mueven al pasar el mouse.</span></div>
+  <div class="grid" id="grid"></div>
+  <div class="note">
+    <b>Cómo las combinaría:</b>
+    <ul>
+      <li><b>Botón de la presentación:</b> 1 (elevación) o 8 (aro dorado). La 8 combina con el aro dorado que elegiste para Instagram (G2), así los dos botones se mueven igual.</li>
+      <li><b>Botón flotante:</b> 7 (se abre en píldora con «Escribime») al pasar el mouse. Además de verse bien, deja claro qué hace el botón, algo que se agradece con un público mayor.</li>
+      <li><b>Para llamar la atención sin que nadie toque nada:</b> la 3 (onda) o la 6 (globo «escribiendo»), pero solo unas pocas veces después de entrar a la página y después se frenan. Una animación que se repite sin parar molesta, y las pautas de accesibilidad (WCAG 2.2.2) piden que lo que se mueve solo por más de 5 segundos se pueda pausar.</li>
+    </ul>
+  </div>
+</div>
+<script>
+const W = `<svg aria-hidden="true"><use href="#wa"/></svg>`;
+const A = [
+  { n: "Elevación", d: "El botón sube unos píxeles y aparece una sombra, como si se despegara de la página.", b: `<a class="wa a1" aria-label="Escribir por WhatsApp">${W}</a>`, v: ["t-star", "Recomendada"], u: "Presentación" },
+  { n: "Halo verde", d: "Se enciende un resplandor verde alrededor y el botón crece apenas.", b: `<a class="wa a2" aria-label="Escribir por WhatsApp">${W}</a>`, v: ["t-ok", "Buena"], u: "Presentación" },
+  { n: "Onda", d: "Desde el botón salen ondas verdes que se agrandan y desaparecen, tres veces.", b: `<a class="wa a3" aria-label="Escribir por WhatsApp">${W}</a>`, v: ["t-ok", "Buena para llamar la atención"], u: "Flotante" },
+  { n: "Vibración de llamada", d: "El logo se sacude como un teléfono que suena.", b: `<a class="wa a4" aria-label="Escribir por WhatsApp">${W}</a>`, v: ["t-mid", "Con moderación"], u: "Flotante" },
+  { n: "Rebote", d: "El botón salta dos veces, como una pelota.", b: `<a class="wa a5" aria-label="Escribir por WhatsApp">${W}</a>`, v: ["t-mid", "Con moderación"], u: "Flotante" },
+  { n: "Globo «escribiendo»", d: "Al lado aparece un globo de chat con «Escribime» y los tres puntitos de alguien que está escribiendo.", b: `<a class="wa a6" style="margin-left:150px" aria-label="Escribir por WhatsApp">${W}<span class="bubble">Escribime <i></i><i></i><i></i></span></a>`, v: ["t-star", "Recomendada"], u: "Flotante" },
+  { n: "Se abre en píldora", d: "El círculo se estira y muestra el texto «Escribime». Es la más clara: dice qué hace el botón.", b: `<a class="wa a7" aria-label="Escribir por WhatsApp">${W}<span class="lbl">Escribime</span></a>`, v: ["t-star", "Recomendada"], u: "Flotante" },
+  { n: "Aro dorado que se dibuja", d: "Alrededor del botón se dibuja un aro dorado, como las agujas de un reloj. Hace juego con Instagram G2.", b: `<span class="ringwrap"><span class="gap"><a class="wa" aria-label="Escribir por WhatsApp">${W}</a></span></span>`, v: ["t-star", "Recomendada"], u: "Presentación" },
+  { n: "Giro del logo", d: "El logo da una vuelta completa sobre sí mismo.", b: `<a class="wa a9" aria-label="Escribir por WhatsApp">${W}</a>`, v: ["t-mid", "Con moderación"], u: "Presentación" },
+  { n: "Destello", d: "Un reflejo de luz cruza el botón en diagonal.", b: `<a class="wa a10" aria-label="Escribir por WhatsApp">${W}</a>`, v: ["t-ok", "Buena"], u: "Presentación" },
+];
+document.getElementById("grid").innerHTML = A.map((x, i) => `
+  <div class="card">
+    <div class="stage">${x.b}<small>pasá el mouse</small></div>
+    <div class="body"><h3><span>${i + 1}.</span>${x.n}</h3><p>${x.d}</p>
+      <div class="meta"><span class="tag ${x.v[0]}">${x.v[1]}</span><span class="tag t-use">Ideal para: ${x.u}</span></div></div>
+  </div>`).join("");
+
+const targets = [...document.querySelectorAll(".stage > :first-child")];
+let auto = true;
+function play() { if (!auto) return; targets.forEach(t => { t.classList.remove("on"); void t.offsetWidth; t.classList.add("on"); }); setTimeout(() => targets.forEach(t => t.classList.remove("on")), 1600); }
+play(); setInterval(play, 3000);
+const btn = document.getElementById("toggle"), info = btn.nextElementSibling;
+info.style.display = "none";
+btn.onclick = () => { auto = !auto; btn.textContent = auto ? "Pausar la reproducción automática" : "Reanudar la reproducción automática"; info.style.display = auto ? "none" : ""; };
+</script>
+</body>
+</html>
