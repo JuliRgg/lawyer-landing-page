@@ -203,6 +203,11 @@ const faqSchema = {
   .portada {
     padding-block: clamp(2.5rem, 7vw, 5.5rem);
   }
+  /* Los hijos de una grilla no se achican por debajo de su contenido salvo con min-width: 0 */
+  .portada-grilla > *,
+  .contacto > * {
+    min-width: 0;
+  }
   .portada-grilla {
     display: grid;
     gap: 2.5rem;

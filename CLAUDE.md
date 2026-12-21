@@ -88,7 +88,9 @@ Fuera de Astro, en la raíz, hay una propuesta de paletas hecha antes del sitio 
 - **Paleta "Confianza serena"**, elegida por Yasmin (ver `docs/paleta-de-colores.md` y la página 2 de `propuesta/Propuesta-paletas-landing.pdf`): azul marino `#1b2a41` (header, portada, contacto, pie), dorado champagne `#b08d57` (líneas, bordes, detalles), marfil `#f8f5ef` (fondo general), arena `#e7e1d6` ("Sobre mí"), grafito `#2b2b2b` (texto) y verde WhatsApp `#25d366`.
 - El dorado `#b08d57` no se lee como texto chico sobre fondos claros (2.84:1). Sobre marfil, blanco o arena se usa `--dorado-texto` (`#7a5c30`); el dorado original solo sobre azul.
 - **"Reservar turno"**: azul con texto blanco sobre fondos claros; con borde dorado sobre fondos azules. El dorado no se usa como fondo fijo de botón, para no competir con WhatsApp.
-- **Instagram**: logo con el degradé oficial (botón redondo blanco, e ícono del menú con animación al pasar el mouse). **WhatsApp**: círculo verde con el logo blanco.
+- **Instagram**: logo con el degradé oficial. En portada y contacto, botón redondo con interior azul noche `#0a101a` y aro dorado (todos los colores del logo quedan ≥3:1); en el menú, solo el ícono con animación al pasar el mouse. **WhatsApp**: círculo verde con el logo blanco.
+- **Halo dorado** al pasar el mouse sobre los botones redondos (solo con `@media (hover: hover)`, 0,3 s).
+- **WhatsApp flotante**: el círculo verde no cambia; a su izquierda aparece un globo de chat blanco con "Escribime" y tres puntitos verdes que rebotan ("escribiendo..."), con fundido y leve desplazamiento (0,3 s). En computadora aparece al pasar el mouse; en celular se muestra solo una vez por visita (~3 s, guardado en `sessionStorage`). Con movimiento reducido: sin desplazamiento y con los puntitos quietos.
 - **Honorarios**: no hay sección de precios en la página principal; los precios se muestran en `/reservar` (y en la tarjeta de cada página de área).
 
 ## Pendientes

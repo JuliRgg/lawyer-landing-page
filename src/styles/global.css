@@ -2,6 +2,8 @@
 :root {
   --azul: #1b2a41; /* header, portada, franjas oscuras, títulos */
   --azul-2: #24364f; /* hover del botón azul */
+  --azul-noche: #0a101a; /* interior del botón redondo de Instagram (logo ≥3:1 en todos sus colores) */
+  --halo-dorado: 0 0 0 4px rgba(176, 141, 87, 0.25), 0 0 18px 4px rgba(176, 141, 87, 0.45);
   --dorado: #b08d57; /* detalles, líneas, bordes; texto solo sobre azul */
   --dorado-texto: #7a5c30; /* dorado legible sobre fondos claros (≥4.5:1 sobre marfil y arena) */
   --dorado-claro: #e9dcc6;
@@ -38,6 +40,7 @@ body {
   line-height: 1.65;
   color: var(--texto);
   background: var(--marfil);
+  overflow-x: clip; /* respaldo: que nada genere scroll horizontal */
 }
 
 img {
@@ -81,7 +84,8 @@ a {
 }
 
 .contenedor {
-  width: min(100% - 2.5rem, var(--ancho));
+  /* Margen lateral de 1.25rem, más la zona segura de los celulares con notch (en horizontal) */
+  width: min(100% - 2.5rem - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px), var(--ancho));
   margin-inline: auto;
 }
 
