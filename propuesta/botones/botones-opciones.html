@@ -106,6 +106,20 @@
   .a-latido:hover { animation: beat 1s ease-in-out infinite; }
   @keyframes beat { 0%,100% { transform: scale(1); } 30% { transform: scale(1.1); } 50% { transform: scale(1.02); } 70% { transform: scale(1.07); } }
 
+
+  /* G: logo con degradado y margen dorado */
+  .igg .igf-gap { padding: 0; }
+  .igg-in { width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center; }
+  .igg-in svg { width: 26px; height: 26px; transition: transform .6s ease; }
+  .igg { width: 52px; height: 52px; }
+  .navmock { background: #1B2A41; border-radius: 2mm; height: 17mm; display: flex; align-items: center; padding: 0 5mm; border-bottom: 1px solid rgba(176,141,87,.5); }
+  .navmock .in { zoom: .6; display: flex; align-items: center; width: 100%; gap: 26px; color: #fff; }
+  .navmock .brand { font-family: "Playfair Display", serif; font-size: 24px; line-height: 1; margin-right: auto; }
+  .navmock .brand small { display: block; font-family: Montserrat, sans-serif; font-size: 12px; letter-spacing: .14em; color: #B08D57; font-weight: 600; margin-top: 4px; }
+  .navmock .lnk { font-size: 16px; font-weight: 500; }
+  .gvars { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 4mm; }
+  .gstops { display: flex; gap: 1.5mm; margin: 2mm 0; }
+  .gstops span { flex: 1; text-align: center; font-size: 6.6pt; font-weight: 600; padding: 1.2mm 0; border-radius: 1.2mm; color: #fff; }
   /* página de animaciones */
   .anim { display: grid; grid-template-columns: 52mm repeat(3, 19mm) 1fr; gap: 2.6mm; align-items: center; padding: 2.4mm 0; border-bottom: 1px solid #ECE6DB; }
   .anim h4 { font-size: 10pt; color: #1B2A41; margin-bottom: .8mm; }
@@ -188,6 +202,29 @@ function igf(cls = "", st = {}) {
   return `<span class="igf ${cls}" style="${st.root || ""}" aria-label="Instagram"><span class="rip" style="${st.rip || ""}"></span><span class="igf-gap"><span class="igf-in"><span class="shine" style="${st.shine || ""}"></span><svg style="${st.svg || ""}"><use href="#ig"/></svg></span></span></span>`;
 }
 
+function igg(fill, cls = "", st = {}) {
+  return `<span class="igf igg ${cls}" style="${st.root || ""}" aria-label="Instagram"><span class="rip"></span><span class="igf-gap" style="background:${fill}"><span class="igg-in">${IGG}</span></span></span>`;
+}
+const GV = [
+  { k: "G1", t: "Tal cual lo pediste: interior transparente", fill: "#1B2A41", badge: ["b-mid", "Accesible a medias"],
+    stops: [["#FEDA75","10,7"],["#FA7E1E","5,6"],["#D62976","3,1"],["#962FBF","2,4"],["#4F5BD5","2,6"]],
+    txt: "El aro dorado hace que el botón se distinga bien (4,7:1). El problema está en el logo: el violeta y el azul se confunden con el fondo, sobre todo en pantallas con poco brillo o al sol." },
+  { k: "G2", t: "Con interior azul noche (#0A101A)", fill: "#0A101A", badge: ["b-star", "Recomendada"],
+    stops: [["#FEDA75","14,1"],["#FA7E1E","7,3"],["#D62976","4,0"],["#962FBF","3,1"],["#4F5BD5","3,4"]],
+    txt: "A simple vista se ve casi igual, apenas con un poco más de profundidad. Pero ese fondo más oscuro hace que todos los colores del logo pasen el mínimo de 3:1, y el aro dorado sube a 6,2:1. Además, es el mismo azul noche del modo oscuro, así que funciona en los dos modos." },
+];
+const gcard = g => `
+  <div class="opt" style="margin-bottom:0">
+    <div class="opt-h"><h3><span>${g.k}.</span>${g.t}</h3><span class="badge ${g.badge[0]}">${g.badge[1]}</span></div>
+    <div class="states" style="grid-template-columns:minmax(0,1fr)">
+      <div class="state"><small>En la presentación · normal</small><div class="stage"><div class="row">${reservar()}<span class="ic wa">${I("wa")}</span>${igg(g.fill, "a-aro")}</div></div></div>
+      <div class="state"><small>Al pasar el mouse por cada botón</small><div class="stage h"><div class="row">${reservar()}<span class="ic wa">${I("wa")}</span>${igg(g.fill, "a-aro")}</div></div></div>
+    </div>
+    <small style="font-size:7pt;color:#8A7D6B;letter-spacing:.12em;text-transform:uppercase;font-weight:600">Contraste de cada color del logo sobre el interior</small>
+    <div class="gstops">${g.stops.map(([c, r]) => { const ok = parseFloat(r.replace(",", ".")) >= 3; return `<span style="background:${ok ? "#1E6B3E" : "#A3352A"}">${r} ${ok ? "✓" : "✗"}</span>`; }).join("")}</div>
+    <p style="font-size:8.2pt">${g.txt}</p>
+  </div>`;
+
 const ANIM = [
   { n: "Halo dorado", cls: "a-halo", d: "Se enciende un resplandor dorado alrededor del aro y el botón crece apenas.", t: "0,3 s · al pasar el mouse",
     f: [{}, { root: "transform:scale(1.03);box-shadow:0 0 0 3px rgba(176,141,87,.22),0 0 12px rgba(201,165,107,.4)" }, { root: "transform:scale(1.06);box-shadow:0 0 0 5px rgba(176,141,87,.28),0 0 24px rgba(201,165,107,.6)" }],
@@ -247,21 +284,33 @@ document.getElementById("doc").innerHTML = `
     <div class="rule-i"><b>Animaciones suaves.</b> Las animaciones del ícono están bien, siempre que se desactiven si la persona activó «reducir movimiento» en su dispositivo (<i>prefers-reduced-motion</i>).</div>
     <div class="rule-i"><b>Marca de foco visible.</b> Quien navega con teclado tiene que ver qué botón está seleccionado: un contorno dorado claro sirve.</div>
   </div>
-  <div class="foot"><span>Medido con el estándar WCAG 2.1/2.2 · 1.4.11 contraste de íconos · 2.5.8 tamaño del área táctil</span><span>1 / 5</span></div>
+  <div class="foot"><span>Medido con el estándar WCAG 2.1/2.2 · 1.4.11 contraste de íconos · 2.5.8 tamaño del área táctil</span><span>1 / 6</span></div>
 </section>
 
 <section class="page">
   <div class="kick">Opciones</div>
   <h1 class="pf" style="font-size:19pt;margin-bottom:4mm">Cómo se vería cada alternativa</h1>
   ${OPC.slice(0,3).map(card).join("")}
-  <div class="foot"><span>La columna derecha muestra cómo cambia cada botón al pasar el mouse. Las animaciones reales se ven en el archivo HTML.</span><span>2 / 5</span></div>
+  <div class="foot"><span>La columna derecha muestra cómo cambia cada botón al pasar el mouse. Las animaciones reales se ven en el archivo HTML.</span><span>2 / 6</span></div>
 </section>
 
 <section class="page">
   <div class="kick">Opciones</div>
   <h1 class="pf" style="font-size:19pt;margin-bottom:4mm">Cómo se vería cada alternativa (continuación)</h1>
   ${OPC.slice(3).map(card).join("")}
-  <div class="foot"><span>La columna derecha muestra cómo cambia cada botón al pasar el mouse. Las animaciones reales se ven en el archivo HTML.</span><span>3 / 5</span></div>
+  <div class="foot"><span>La columna derecha muestra cómo cambia cada botón al pasar el mouse. Las animaciones reales se ven en el archivo HTML.</span><span>3 / 6</span></div>
+</section>
+
+<section class="page">
+  <div class="kick">Opción G · Tu prueba</div>
+  <h1 class="pf" style="font-size:19pt;margin-bottom:2mm">Logo con sus colores y margen dorado</h1>
+  <p style="margin-bottom:4mm">Es el logo de Instagram como lo tenés hoy en el menú, en degradado y sin círculo blanco, rodeado por un aro dorado. Lo probé en dos variantes: la primera tal cual lo pediste y la segunda con un ajuste mínimo de color que lo hace totalmente accesible.</p>
+  <div class="state" style="margin-bottom:4mm"><small>Así se vería en tu menú · variante G2</small>
+    <div class="navmock"><div class="in"><span class="brand">M. Yasmin Aguirre<small>ABOGADA · LA PLATA</small></span><span class="lnk">Áreas</span><span class="lnk">Sobre mí</span><span class="lnk">Horarios</span><span class="lnk">Preguntas</span>${reservar()}${igg("#0A101A")}</div></div>
+  </div>
+  <div class="gvars">${GV.map(gcard).join("")}</div>
+  <div class="answer" style="margin-top:4mm;margin-bottom:0"><p><b>Animaciones compatibles:</b> funcionan las mismas de la opción F (hoja siguiente), salvo el destello, que se luce menos sin un fondo de color. Para este botón quedan especialmente bien el <b>aro que se llena de color</b> (el que se ve arriba al pasar el mouse) y el <b>halo dorado</b>.</p></div>
+  <div class="foot"><span>Contraste mínimo para íconos según WCAG 2.1 (1.4.11): 3:1</span><span>4 / 6</span></div>
 </section>
 
 <section class="page">
@@ -279,7 +328,7 @@ document.getElementById("doc").innerHTML = `
     </div>
   </div>`).join("")}
   <div class="answer" style="margin-top:4mm;margin-bottom:0"><p><b>Mi sugerencia:</b> el aro que se llena de color (2) o el halo dorado (1). Las dos son sutiles, transmiten la seriedad de un estudio jurídico y le dan un detalle cuidado. Si querés que el botón se mueva más, combiná el aro (2) con la elevación (3).</p></div>
-  <div class="foot"><span>Las animaciones duran menos de un segundo, para que no distraigan ni demoren el clic.</span><span>4 / 5</span></div>
+  <div class="foot"><span>Las animaciones duran menos de un segundo, para que no distraigan ni demoren el clic.</span><span>5 / 6</span></div>
 </section>
 
 
@@ -318,7 +367,7 @@ document.getElementById("doc").innerHTML = `
 .ig-ring:hover, .ig-ring:focus-visible { background: #B08D57; color: #1B2A41; transform: translateY(-2px); }
 .ig-ring:focus-visible { outline: 3px solid #E8CF9F; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .ig-ring { transition: none; } .ig-ring:hover { transform: none; } }</pre>
-  <div class="foot"><span>Versión interactiva: propuesta/botones/botones-opciones.html (pasá el mouse por los botones del estado «Normal»)</span><span>5 / 5</span></div>
+  <div class="foot"><span>Versión interactiva: propuesta/botones/botones-opciones.html (pasá el mouse por los botones del estado «Normal»)</span><span>6 / 6</span></div>
 </section>`;
 </script>
 </body>
