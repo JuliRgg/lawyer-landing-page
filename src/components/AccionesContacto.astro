@@ -46,18 +46,21 @@ import { linkWhatsapp, linkInstagram } from '../data/sitio';
     border-radius: 50%;
     display: grid;
     place-items: center;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
-  .circulo:hover,
-  .circulo:focus-visible {
-    transform: scale(1.1);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  /* Halo dorado: solo en dispositivos con mouse, para que no quede "pegado" al tocar en celular */
+  @media (hover: hover) {
+    .circulo:hover {
+      transform: scale(1.06);
+      box-shadow: var(--halo-dorado);
+    }
   }
   .circulo--whatsapp {
     background: var(--whatsapp);
     color: #fff;
   }
   .circulo--instagram {
-    background: #fff;
+    background: var(--azul-noche);
+    border: 1.5px solid var(--dorado);
   }
 </style>
