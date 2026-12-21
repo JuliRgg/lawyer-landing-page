@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Opción 1 · Confianza serena — Modo oscuro</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: #2B2B2B; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .serif { font-family: Georgia, "Times New Roman", serif; }
+  .page { width: 210mm; height: 297mm; padding: 11mm 14mm 9mm; position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; }
+  .page:last-child { page-break-after: auto; }
+  .page.dark { background: #0A101A; color: #E9E3D7; }
+
+  .num { font-size: 9pt; letter-spacing: .2em; text-transform: uppercase; color: #8A7D6B; }
+  .dark .num { color: #C9A56B; }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 7mm; margin-bottom: 3.5mm; }
+  .head h2 { font-size: 21pt; font-weight: 400; margin: 1mm 0 1.5mm; }
+  .head p { font-size: 9pt; line-height: 1.5; max-width: 104mm; opacity: .85; }
+  .swatches { display: grid; grid-template-columns: repeat(3, 21mm); gap: 1.8mm 2.2mm; flex-shrink: 0; }
+  .sw { font-size: 6.4pt; line-height: 1.25; opacity: .9; }
+  .sw i { display: block; height: 8mm; border-radius: 2mm; margin-bottom: 1.2mm; border: 1px solid rgba(255,255,255,.14); }
+  .sw b { display: block; font-size: 6.6pt; white-space: nowrap; }
+
+  .browser { border-radius: 3mm; overflow: hidden; border: 1px solid #2A3A55; box-shadow: 0 2mm 8mm rgba(0,0,0,.4); flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .browser .bar { height: 7mm; background: #1A2740; display: flex; align-items: center; gap: 1.6mm; padding: 0 3mm; flex-shrink: 0; }
+  .browser .bar span { width: 2.4mm; height: 2.4mm; border-radius: 50%; background: #3A4B66; }
+  .browser .bar em { margin-left: 4mm; flex: 1; height: 4mm; border-radius: 2mm; background: #0F1724; font-style: normal; font-size: 6.5pt; color: #A7B0BE; display: flex; align-items: center; padding-left: 3mm; }
+  .browser.light { border-color: #DAD6CE; box-shadow: 0 1mm 4mm rgba(0,0,0,.08); }
+  .browser.light .bar { background: #EEECE8; } .browser.light .bar span { background: #D3CFC7; } .browser.light .bar em { background: #fff; color: #8A8A8A; }
+  .viewport { flex: 1; overflow: hidden; position: relative; }
+  .pagefoot { margin-top: 3.5mm; font-size: 7.5pt; color: #8A7D6B; display: flex; justify-content: space-between; }
+  .dark .pagefoot { color: #A7B0BE; }
+
+  /* ---------- Mockup (todo por variables) ---------- */
+  .site { width: 1200px; zoom: .5735; background: var(--bg); color: var(--text); font-size: 17px; }
+  .t-light { --nav:#1B2A41; --hero:#1B2A41; --bg:#F8F5EF; --alt:#E7E1D6; --card:#FFFFFF; --border:transparent; --text:#2B2B2B; --head:#1B2A41; --muted:#5C5C5C; --a:#B08D57; --at:#8A6A3B; --onnav:#F8F5EF; --ig-fg:#1B2A41; --ig-bd:#1B2A41; --ig-bg:#FFFFFF; --img: none; --navline: transparent; }
+  .t-dark  { --nav:#0A101A; --hero:#0A101A; --bg:#0F1724; --alt:#142033; --card:#1A2740; --border:#2A3A55; --text:#E9E3D7; --head:#F3EEE4; --muted:#A7B0BE; --a:#C9A56B; --at:#C9A56B; --onnav:#E9E3D7; --ig-fg:#E9E3D7; --ig-bd:#C9A56B; --ig-bg:transparent; --img: brightness(.88) contrast(1.04); --navline: #1F2C44; }
+  .nav { height: 76px; background: var(--nav); color: var(--onnav); display: flex; align-items: center; justify-content: space-between; padding: 0 72px; border-bottom: 1px solid var(--navline); }
+  .nav .logo { font-family: Georgia, serif; font-size: 25px; }
+  .nav .logo small { display: block; font-family: system-ui, sans-serif; font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: var(--a); margin-top: 2px; }
+  .nav ul { display: flex; gap: 30px; list-style: none; font-size: 15px; align-items: center; }
+  .nav svg { width: 22px; height: 22px; fill: var(--onnav); }
+  .toggle { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--a); border-radius: 999px; padding: 5px 10px; font-size: 13px; color: var(--a); }
+  .toggle svg { width: 16px; height: 16px; fill: var(--a); }
+  .hero { background: var(--hero); color: var(--onnav); display: grid; grid-template-columns: 1.3fr .7fr; gap: 56px; padding: 34px 72px 40px; align-items: center; }
+  .eyebrow { color: var(--a); letter-spacing: .18em; text-transform: uppercase; font-size: 13px; font-weight: 600; }
+  .hero h1 { font-family: Georgia, serif; font-weight: 400; font-size: 44px; line-height: 1.1; margin: 12px 0 16px; color: var(--head); }
+  .t-light .hero h1 { color: #fff; }
+  .rule { width: 72px; height: 2px; background: var(--a); margin-bottom: 22px; }
+  .hero p { font-size: 18px; line-height: 1.6; opacity: .9; max-width: 560px; margin-bottom: 26px; }
+  .actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 11px; padding: 16px 28px; border-radius: 999px; font-weight: 600; font-size: 17px; border: 2px solid transparent; white-space: nowrap; }
+  .btn svg { width: 22px; height: 22px; }
+  .btn-wa { background: #25D366; color: #0B2E1F; } .btn-wa svg { fill: #0B2E1F; }
+  .btn-ghost { border-color: var(--a); color: var(--onnav); }
+  .btn-ig { border-color: var(--ig-bd); color: var(--ig-fg); background: var(--ig-bg); }
+  .photo { aspect-ratio: 1/1; border-radius: 50%; padding: 10px; border: 2px solid var(--a); }
+  .photo-wrap { border-radius: 50%; overflow: hidden; width: 100%; height: 100%; background: #fff; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.025); display: block; filter: var(--img); }
+  .sec { padding: 34px 72px; }
+  .sec-title { text-align: center; margin-bottom: 24px; }
+  .sec-title .eyebrow, .about .eyebrow { color: var(--at); }
+  .sec-title h2 { font-family: Georgia, serif; font-weight: 400; font-size: 34px; color: var(--head); margin-top: 10px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { background: var(--card); border-radius: 8px; padding: 26px 28px; border: 1px solid var(--border); border-top: 3px solid var(--a); }
+  .card .ic { width: 44px; height: 44px; border-radius: 50%; background: var(--alt); display: grid; place-items: center; margin-bottom: 14px; }
+  .card .ic svg { width: 24px; height: 24px; stroke: var(--a); fill: none; stroke-width: 1.8; }
+  .t-light .card .ic svg { stroke: #1B2A41; }
+  .card h3 { font-family: Georgia, serif; font-weight: 400; color: var(--head); font-size: 24px; margin-bottom: 10px; }
+  .card p { color: var(--muted); line-height: 1.6; font-size: 16px; }
+  .card a { display: inline-block; margin-top: 14px; color: var(--at); font-weight: 600; font-size: 15px; }
+  .about { background: var(--alt); display: grid; grid-template-columns: .95fr 1.05fr; gap: 52px; align-items: center; }
+  .about-photo { border-radius: 8px; overflow: hidden; aspect-ratio: 3/2; box-shadow: 14px 14px 0 var(--a); }
+  .about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; display: block; filter: var(--img); }
+  .about h2 { font-family: Georgia, serif; font-weight: 400; font-size: 32px; color: var(--head); margin: 8px 0 12px; }
+  .about p { line-height: 1.6; color: var(--muted); margin-bottom: 18px; }
+  .stats { display: flex; gap: 36px; margin-bottom: 20px; }
+  .stats b { display: block; font-family: Georgia, serif; font-size: 30px; font-weight: 400; color: var(--head); }
+  .stats span { font-size: 14px; color: var(--muted); }
+  .cta { background: var(--nav); color: var(--onnav); display: flex; justify-content: space-between; align-items: center; padding: 26px 72px; gap: 40px; border-top: 1px solid var(--navline); }
+  .cta h2 { font-family: Georgia, serif; font-weight: 400; font-size: 30px; }
+  .footer { background: var(--nav); border-top: 1px solid rgba(255,255,255,.1); color: var(--muted); display: flex; justify-content: space-between; align-items: center; padding: 14px 72px; font-size: 14px; }
+  .t-light .footer { color: rgba(255,255,255,.8); }
+  .footer .soc { display: flex; gap: 18px; } .footer svg { width: 22px; height: 22px; fill: var(--onnav); }
+  .wa-float { position: absolute; width: 64px; height: 64px; border-radius: 50%; background: #25D366; display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.45); zoom: .5735; right: 44px; bottom: 210px; }
+  .wa-float svg { width: 34px; height: 34px; fill: #fff; }
+
+  /* ---------- Página 2: paleta ---------- */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-bottom: 5mm; }
+  .compare .lbl { font-size: 8.5pt; font-weight: 600; margin-bottom: 1.8mm; display: flex; align-items: center; gap: 2mm; }
+  .compare .lbl i { width: 3mm; height: 3mm; border-radius: 50%; display: inline-block; }
+  .mini { height: 86mm; flex: none; }
+  .mini .site { zoom: .2665; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.2pt; }
+  th { text-align: left; font-weight: 600; font-size: 7.4pt; letter-spacing: .08em; text-transform: uppercase; color: #8A7D6B; padding: 0 0 2mm; border-bottom: 1px solid #E2DCD1; }
+  td { padding: 1.55mm 0; border-bottom: 1px solid #EEE9E0; vertical-align: middle; }
+  td .c { display: inline-flex; align-items: center; gap: 2mm; font-family: ui-monospace, Menlo, monospace; font-size: 7.6pt; }
+  td .c i { width: 7mm; height: 5mm; border-radius: 1.2mm; border: 1px solid rgba(0,0,0,.12); display: inline-block; }
+  td small { color: #6B6B6B; font-size: 7.2pt; }
+  .ok { color: #1E7A46; font-weight: 600; }
+  .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: 4.5mm; }
+  .note { background: #F7F5F1; border-radius: 2.5mm; padding: 3.5mm 4.5mm; font-size: 8pt; line-height: 1.55; color: #4A4A4A; }
+  .note b { color: #1E1E1E; display: block; margin-bottom: 1mm; font-size: 8.6pt; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#FEDA75"/><stop offset=".25" stop-color="#FA7E1E"/><stop offset=".5" stop-color="#D62976"/><stop offset=".75" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/>
+    </linearGradient>
+    <symbol id="wa" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.03c-.24.68-1.42 1.320-1.95 1.36-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.93-4.66-4.11-.13-.18-1.110-1.48-1.11-2.82s.7-2 .95-2.27c.25-.27.54-.34.72-.34l.52.01c.17.01.39-.06.61.47.23.54.77 1.88.84 2.02.07.13.11.29.02.47-.09.18-.13.29-.27.45-.13.16-.28.35-.4.47-.13.13-.27.28-.12.55.16.27.7 1.15 1.5 1.86 1.03.92 1.9 1.2 2.17 1.34.27.13.43.11.58-.07.16-.18.67-.78.85-1.05.18-.27.36-.22.61-.13.25.09 1.58.75 1.85.88.27.13.45.2.52.31.07.11.07.65-.17 1.33z"/></symbol>
+    <symbol id="ig" viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.170 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.88 5.88 0 0 0-2.13 1.38A5.88 5.88 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13a5.88 5.88 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.150-.26 2.91-.56a5.88 5.88 0 0 0 2.13-1.38 5.88 5.88 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.88 5.88 0 0 0-1.38-2.13A5.88 5.88 0 0 0 19.86.63C19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></symbol>
+    <symbol id="person" viewBox="0 0 200 220"><circle cx="100" cy="70" r="44"/><path d="M14 220c4-58 40-96 86-96s82 38 86 96z"/></symbol>
+    <symbol id="i-fam" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-work" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+  </defs>
+</svg>
+<div id="doc"></div>
+<script>
+const ico = id => `<svg><use href="#${id}"/></svg>`;
+const moon = `<svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>`;
+const sun = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="2"/></svg>`;
+function site(theme) {
+  const dark = theme === "dark";
+  return `
+  <div class="site t-${theme}">
+    <div class="nav">
+      <div class="logo">M. Yasmin Aguirre<small>Abogada</small></div>
+      <ul><li>Inicio</li><li>Servicios</li><li>Sobre mí</li><li>Contacto</li><li>${ico("ig")}</li><li class="toggle">${dark ? moon + "Oscuro" : sun + "Claro"}</li></ul>
+    </div>
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Abogada · Consultas presenciales y online</div>
+        <h1>Te acompaño a resolver tu caso con claridad y compromiso</h1>
+        <div class="rule"></div>
+        <p>Asesoramiento legal cercano, explicado en palabras simples. Respondo tus dudas y te guío en cada paso del proceso.</p>
+        <div class="actions"><span class="btn btn-wa">${ico("wa")}Escribime por WhatsApp</span><span class="btn btn-ghost">Ver servicios</span></div>
+      </div>
+      <div class="photo"><div class="photo-wrap"><img src="img/yasmin-retrato.jpg" alt=""></div></div>
+    </div>
+    <div class="sec">
+      <div class="sec-title"><div class="eyebrow">Áreas de práctica</div><h2>¿En qué puedo ayudarte?</h2></div>
+      <div class="cards">
+        <div class="card"><div class="ic">${ico("i-fam")}</div><h3>Derecho de familia</h3><p>Divorcios, cuota alimentaria, régimen de comunicación y cuidado personal.</p><a>Saber más →</a></div>
+        <div class="card"><div class="ic">${ico("i-work")}</div><h3>Derecho laboral</h3><p>Despidos, indemnizaciones, accidentes de trabajo y reclamos salariales.</p><a>Saber más →</a></div>
+        <div class="card"><div class="ic">${ico("i-doc")}</div><h3>Sucesiones</h3><p>Trámites sucesorios, testamentos y declaratoria de herederos.</p><a>Saber más →</a></div>
+      </div>
+    </div>
+    <div class="sec about">
+      <div class="about-photo"><img src="img/yasmin-escritorio.jpg" alt=""></div>
+      <div>
+        <div class="eyebrow">Sobre mí</div>
+        <h2>Más de 10 años defendiendo los derechos de mis clientes</h2>
+        <p>Creo en una abogacía humana: escucho, explico con claridad y trabajo con total transparencia en cada caso.</p>
+        <div class="stats"><div><b>+500</b><span>casos atendidos</span></div><div><b>10</b><span>años de experiencia</span></div></div>
+        <div class="actions"><span class="btn btn-ig"><svg fill="url(#igGrad)"><use href="#ig"/></svg>Seguime en Instagram</span></div>
+      </div>
+    </div>
+    <div class="cta"><div><h2>¿Tenés una consulta? Escribime y te respondo a la brevedad.</h2></div><span class="btn btn-wa">${ico("wa")}Consultar por WhatsApp</span></div>
+    <div class="footer"><span>© 2026 · M. Yasmin Aguirre · Abogada</span><span class="soc">${ico("ig")}${ico("wa")}</span></div>
+  </div>`;
+}
+
+const OSCURO = [
+  ["Fondo principal", "Azul noche", "#0A101A"],
+  ["Fondo de página", "Azul profundo", "#0F1724"],
+  ["Sección alterna", "Azul tinta", "#142033"],
+  ["Tarjetas", "Azul pizarra", "#1A2740"],
+  ["Texto", "Marfil", "#E9E3D7"],
+  ["Acento", "Dorado claro", "#C9A56B"],
+];
+const sw = OSCURO.map(([r, n, c]) => `<div class="sw"><i style="background:${c}"></i><b>${n}</b>${c}</div>`).join("");
+
+// [rol, claro, oscuro, contraste en oscuro]
+const TABLA = [
+  ["Encabezado, presentación y pie", "#1B2A41", "#0A101A", "Fondo"],
+  ["Fondo de página", "#F8F5EF", "#0F1724", "Fondo"],
+  ["Sección alterna (Sobre mí)", "#E7E1D6", "#142033", "Fondo"],
+  ["Tarjetas", "#FFFFFF", "#1A2740", "Fondo"],
+  ["Bordes de tarjetas", "—", "#2A3A55", "Decorativo"],
+  ["Títulos", "#1B2A41", "#F3EEE4", "15.5 : 1 · AAA"],
+  ["Texto principal", "#2B2B2B", "#E9E3D7", "14.1 : 1 · AAA"],
+  ["Texto secundario", "#5C5C5C", "#A7B0BE", "8.2 : 1 · AAA"],
+  ["Acento dorado (detalles)", "#B08D57", "#C9A56B", "7.8 : 1 · AAA"],
+  ["Dorado para texto", "#8A6A3B", "#C9A56B", "6.5 : 1 sobre tarjeta · AA"],
+  ["Botón WhatsApp", "#25D366", "#25D366", "9.6 : 1 · AAA"],
+  ["Texto del botón WhatsApp", "#0B2E1F", "#0B2E1F", "7.4 : 1 · AAA"],
+];
+const chip = c => c === "—" ? `<span class="c">—</span>` : `<span class="c"><i style="background:${c}"></i>${c}</span>`;
+
+document.getElementById("doc").innerHTML = `
+<section class="page dark">
+  <div class="head">
+    <div>
+      <div class="num">Opción 1 · Confianza serena</div>
+      <h2 class="serif">Modo oscuro</h2>
+      <p>La misma página en versión nocturna. En lugar de negro puro uso un azul noche que nace del azul marino de la marca. El texto pasa a un marfil suave, que no encandila, y el dorado se aclara un punto para lucirse sobre el fondo oscuro.</p>
+    </div>
+    <div class="swatches">${sw}</div>
+  </div>
+  <div class="browser">
+    <div class="bar"><span></span><span></span><span></span><em>www.tusitio.com.ar</em></div>
+    <div class="viewport">${site("dark")}<div class="wa-float">${ico("wa")}</div></div>
+  </div>
+  <div class="pagefoot"><span>Opción 1 · Confianza serena · Modo oscuro</span><span>Vista de escritorio · textos de ejemplo</span></div>
+</section>
+
+<section class="page">
+  <div class="num">Opción 1 · Confianza serena</div>
+  <h2 class="serif" style="font-size:21pt;font-weight:400;margin:1mm 0 4mm">Paleta de colores: claro y oscuro</h2>
+  <div class="compare">
+    <div><div class="lbl"><i style="background:#F8F5EF;border:1px solid #ccc"></i>Modo claro</div>
+      <div class="browser light mini"><div class="bar"><span></span><span></span><span></span><em>www.tusitio.com.ar</em></div><div class="viewport">${site("light")}</div></div></div>
+    <div><div class="lbl"><i style="background:#0F1724"></i>Modo oscuro</div>
+      <div class="browser mini"><div class="bar"><span></span><span></span><span></span><em>www.tusitio.com.ar</em></div><div class="viewport">${site("dark")}</div></div></div>
+  </div>
+  <table>
+    <thead><tr><th style="width:36%">Uso</th><th>Modo claro</th><th>Modo oscuro</th><th>Legibilidad en oscuro</th></tr></thead>
+    <tbody>${TABLA.map(([r, l, d, k]) => `<tr><td>${r}</td><td>${chip(l)}</td><td>${chip(d)}</td><td><small class="${k.includes("A") ? "ok" : ""}">${k}</small></td></tr>`).join("")}</tbody>
+  </table>
+  <div class="notes">
+    <div class="note"><b>Cómo se activa</b>La página toma automáticamente el modo que tenga configurado el celular o la computadora de cada visitante. Además, un botón en el menú (sol / luna) permite cambiarlo a mano.</div>
+    <div class="note"><b>Qué se mantiene igual</b>El verde de WhatsApp no cambia: sigue siendo el botón más visible. Las fotos se oscurecen apenas (un 12 %) para que no encandilen sobre el fondo oscuro, sin alterar los colores de piel.</div>
+  </div>
+  <div class="pagefoot" style="margin-top:auto"><span>Contrastes medidos con el estándar WCAG 2.1 (AA mínimo 4.5 : 1, AAA 7 : 1)</span><span>Opción 1 · Claro y oscuro</span></div>
+</section>`;
+</script>
+</body>
+</html>
